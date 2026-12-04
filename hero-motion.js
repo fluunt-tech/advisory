@@ -1,6 +1,6 @@
 const video = document.querySelector(".hero-visual video");
 const button = document.querySelector(".hero-motion");
-video.defaultPlaybackRate = 0.85;
+video.defaultPlaybackRate = 0.75;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const english = document.documentElement.lang === "en";
 const playLabel = english ? "Play banner video" : "Banner-Video abspielen";
