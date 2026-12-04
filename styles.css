@@ -229,8 +229,8 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   .detail-image { max-height: 315px; }
 }
 
-.flow-explainer { background: var(--surface); }
-.flow-explainer section { border-top: 1px solid var(--line); padding-block: clamp(32px, 5vw, 58px); }
+.flow-explainer > section { background: #fff; padding-block: clamp(32px, 5vw, 58px); }
+.flow-explainer > section:nth-child(even) { background: var(--surface); }
 .flow-explainer h2 { font-size: clamp(28px, 3.4vw, 43px); }
 .flow-explainer p, .flow-explainer ul { max-width: 72ch; }
 .flow-explainer p + p, .flow-explainer h2 + p { margin-top: 14px; }
