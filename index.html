@@ -7,8 +7,9 @@
   <meta name="theme-color" content="#f6f4ef">
   <title>FLUUNT Advisory | Externe IT-Beratung und Workshops</title>
   <link rel="icon" type="image/png" href="assets/favicon-fluunt.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=whiteboard">
   <script src="navigation.js" defer></script>
+  <script type="module" src="hero-motion.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt</a>
@@ -34,8 +35,10 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <figure class="hero-visual" aria-hidden="true">
-        <img src="assets/workshop.webp" width="1440" height="960" alt="" fetchpriority="high">
+        <img src="assets/whiteboard-workshop.webp" width="1120" height="630" alt="" fetchpriority="high">
+        <video muted loop playsinline preload="none" data-src="assets/whiteboard-workshop.mp4"></video>
       </figure>
+      <button class="hero-motion" type="button" aria-label="Banner-Video pausieren" hidden>Pause</button>
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="eyebrow">Externe IT-Beratung und Workshops</p>
