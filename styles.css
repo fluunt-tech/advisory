@@ -142,7 +142,7 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 .hero-motion { position: absolute; z-index: 1; top: 10px; right: 18px; min-height: 32px; padding: 4px 10px; border: 0; background: var(--surface); color: var(--ink); font-size: 12px; }
 .hero-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--surface), #f6f4efe6 10%, #f6f4ef00 47%); }
 .eyebrow { display: flex; align-items: center; gap: 9px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 15px; color: var(--ink); }
-.eyebrow::before { content: ""; background: var(--yellow); width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.eyebrow::before { content: ""; background: var(--yellow); width: 8px; height: 8px; flex: none; }
 .actions { display: flex; gap: 12px 23px; align-items: center; flex-wrap: wrap; margin-top: 25px; }
 .button { display: inline-flex; align-items: center; gap: 14px; padding: 12px 17px; background: var(--button-yellow); color: var(--on-yellow); font-size: 15px; font-weight: 600; }
 .button:hover { background: var(--yellow-hover); }
