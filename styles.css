@@ -195,3 +195,15 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   .about { grid-template-columns: 1fr; gap: 20px; }
   .portrait { width: 100px; }
 }
+
+.fluunt-overview { background: var(--surface); border-bottom: 1px solid #e3ded5; }
+.fluunt-overview a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  color: var(--ink);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.fluunt-overview a:hover { text-decoration-thickness: 2px; }
