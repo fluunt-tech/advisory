@@ -262,3 +262,8 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   .flow-illustrated { grid-template-columns: 1fr; }
   .flow-illustration { max-width: 315px; }
 }
+
+.certification-details { margin-top: 16px; border-block: 1px solid var(--line); }
+.certification-details summary { padding-block: 15px; color: var(--ink); font-weight: 650; cursor: pointer; }
+.certification-details p { margin: 0 0 12px; }
+.certification-details p:last-child { margin-bottom: 16px; }
