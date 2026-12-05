@@ -262,5 +262,3 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   .flow-illustrated { grid-template-columns: 1fr; }
   .flow-illustration { max-width: 315px; }
 }
-
-.footer-contact { display: grid; gap: 6px; }
