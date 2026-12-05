@@ -262,3 +262,8 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   .flow-illustrated { grid-template-columns: 1fr; }
   .flow-illustration { max-width: 315px; }
 }
+
+.phone-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.4; }
+.phone-contact a { color: var(--ink); text-decoration: underline; text-underline-offset: .23em; }
+.phone-contact small { color: var(--muted); font-size: 13px; }
+p.phone-contact { margin: 18px 0 0; font-size: 15px; }
