@@ -243,11 +243,11 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 .flow-explainer ul { padding-inline-start: 1.25em; color: var(--muted); }
 .flow-explainer li + li { margin-top: .4em; }
 .flow-illustrated { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; gap: clamp(24px, 5vw, 64px); }
-.flow-illustration { width: 100%; border: 1px solid var(--line); }
+.detail-hero-inner.flow-illustrated { align-items: center; }
+.flow-illustration { width: 100%; max-width: 390px; margin-inline: auto; border: 1px solid var(--line); }
+.flow-hero-illustration, .flow-explainer > section:nth-child(even) .flow-illustration { border-color: #fff; }
 .flow-illustration img { display: block; width: 100%; height: auto; filter: url("assets/flow-transparent.svg#transparent-background"); }
-.flow-hero-illustration { max-width: 390px; margin-inline: auto; }
 @media (max-width: 760px) {
   .flow-illustrated { grid-template-columns: 1fr; }
-  .flow-illustration { max-width: 490px; margin-inline: auto; }
-  .flow-hero-illustration { max-width: 315px; }
+  .flow-illustration { max-width: 315px; }
 }
