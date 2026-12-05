@@ -244,9 +244,20 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 .flow-explainer li + li { margin-top: .4em; }
 .flow-illustrated { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; gap: clamp(24px, 5vw, 64px); }
 .detail-hero-inner.flow-illustrated { align-items: center; }
-.flow-illustration { width: 100%; max-width: 390px; margin-inline: auto; border: 1px solid var(--line); }
-.flow-hero-illustration, .flow-explainer > section:nth-child(even) .flow-illustration { border-color: #fff; }
-.flow-illustration img { display: block; width: 100%; height: auto; filter: url("assets/flow-transparent.svg#transparent-background"); }
+.flow-illustration { width: 100%; max-width: 390px; margin-inline: auto; }
+.flow-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 350 / 184;
+  object-fit: cover;
+  object-position: center 40%;
+  filter: url("assets/flow-transparent.svg#transparent-background");
+}
+.flow-illustration .flow-navigator-image {
+  aspect-ratio: 350 / 276;
+  object-position: center 67.5%;
+}
 @media (max-width: 760px) {
   .flow-illustrated { grid-template-columns: 1fr; }
   .flow-illustration { max-width: 315px; }
