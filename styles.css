@@ -159,7 +159,7 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 .flows dt { font-size: 20px; }
 .flows dd { margin: 3px 0 0; color: var(--muted); }
 .about { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 30px; align-items: center; }
-.portrait { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.portrait { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 .contact { background: var(--surface); }
 .footer { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-block: 25px; font-size: 14px; }
 .footer nav { display: flex; width: auto; gap: 8px 18px; flex-wrap: wrap; }
