@@ -140,7 +140,7 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 .hero-visual video { position: absolute; inset: 0; opacity: 0; }
 .hero-visual video.is-ready { opacity: 1; }
 .hero-motion { position: absolute; z-index: 1; top: 10px; right: 18px; min-height: 32px; padding: 4px 10px; border: 0; background: var(--surface); color: var(--ink); font-size: 12px; }
-.hero-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--surface), #f6f4efe6 10%, #f6f4ef00 47%); }
+.hero-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--surface), #f6f4efed 13%, #f6f4ef00 55%); }
 .eyebrow { display: flex; align-items: center; gap: 9px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 15px; color: var(--ink); }
 .eyebrow::before { content: ""; background: var(--yellow); width: 8px; height: 8px; flex: none; }
 .actions { display: flex; gap: 12px 23px; align-items: center; flex-wrap: wrap; margin-top: 25px; }
@@ -170,13 +170,12 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   .header-inner nav { gap: 15px; }
 }
 @media (max-width: 760px) {
-  :root { --header-height: 70px; --hero-min-height: 540px; }
+  :root { --header-height: 70px; --hero-min-height: 610px; }
   .wrap { width: calc(100% - 36px); }
-  .hero { align-items: start; }
-  .hero-inner { padding-block: 34px 178px; }
+  .hero-inner { padding-block: 34px 164px; }
   .hero-copy { max-width: 100%; }
   h1 { font-size: clamp(33px, 7vw, 44px); }
-  .hero-visual { inset: auto 0 0; height: 155px; }
+  .hero-visual { inset: auto 0 0; height: 146px; }
   .hero-visual img, .hero-visual video { object-position: 40% 32%; }
   .hero-motion { top: auto; bottom: 10px; }
   .hero-visual::after { background: linear-gradient(180deg, var(--surface), #f6f4ef00 35%); }
@@ -195,7 +194,7 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   .portrait { width: 100px; }
 }
 @media (max-width: 420px) {
-  :root { --hero-min-height: 600px; }
+  :root { --hero-min-height: 660px; }
   .header-inner { gap: 7px; }
   .brand { gap: 7px; }
   .brand-logo { width: 88px; }
@@ -247,4 +246,8 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 @media (max-width: 760px) {
   .flow-illustrated { grid-template-columns: 1fr; }
   .flow-illustration { max-width: 490px; margin-inline: auto; }
+}
+
+@media (max-width: 360px) {
+  :root { --hero-min-height: 720px; }
 }
