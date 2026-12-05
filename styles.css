@@ -158,7 +158,7 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 .flows > div { padding: 13px 0; border-top: 1px solid var(--line); }
 .flows dt { font-size: 20px; }
 .flows dd { margin: 3px 0 0; color: var(--muted); }
-.about { display: grid; grid-template-columns: 145px 1fr; gap: 35px; align-items: center; }
+.about { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 30px; align-items: center; }
 .portrait { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 .contact { background: var(--surface); }
 .footer { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-block: 25px; font-size: 14px; }
@@ -186,14 +186,19 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   .menu-ready .header-inner nav { gap: 0; }
   .menu-ready nav .nav-contact { padding-inline: 8px; }
 }
+@media (max-width: 700px) {
+  .about { grid-template-columns: 100px minmax(0, 1fr); align-items: start; gap: 20px; }
+}
+@media (max-width: 460px) {
+  .about { grid-template-columns: 1fr; }
+  .portrait { width: 100px; }
+}
 @media (max-width: 420px) {
   :root { --hero-min-height: 600px; }
   .header-inner { gap: 7px; }
   .brand { gap: 7px; }
   .brand-logo { width: 88px; }
   .brand-label { padding-left: 7px; }
-  .about { grid-template-columns: 1fr; gap: 20px; }
-  .portrait { width: 100px; }
 }
 
 .booking-calendar { display: block; width: 100%; height: 760px; margin-top: 16px; border: 0; background: white; }
