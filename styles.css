@@ -173,13 +173,13 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   :root { --header-height: 70px; --hero-min-height: 540px; }
   .wrap { width: calc(100% - 36px); }
   .hero { align-items: start; }
-  .hero-inner { padding-block: 34px 178px; }
+  .hero-inner { padding-block: 34px 171px; }
   .hero-copy { max-width: 100%; }
   h1 { font-size: clamp(33px, 7vw, 44px); }
   .hero-visual { inset: auto 0 0; height: 155px; }
   .hero-visual img, .hero-visual video { object-position: 40% 32%; }
   .hero-motion { top: auto; bottom: 10px; }
-  .hero-visual::after { background: linear-gradient(180deg, var(--surface), #f6f4ef00 35%); }
+  .hero-visual::after { display: none; }
   .cards, .workshop-inner { grid-template-columns: 1fr; }
   .workshop-inner { gap: 25px; }
 }
