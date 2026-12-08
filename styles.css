@@ -163,7 +163,7 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 .about p:not(.eyebrow) + p { margin-top: 12px; }
 .contact { background: var(--surface); }
 .footer { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-block: 25px; font-size: 14px; }
-.footer nav { display: flex; width: auto; gap: 8px 18px; flex-wrap: wrap; }
+.footer nav.footer-links { display: block; }
 .language-switch { font-weight: 600; }
 @media (max-width: 1000px) {
   .hero-copy { max-width: min(475px, 51%); }
