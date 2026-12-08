@@ -294,6 +294,6 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   .fluunt-network .network-subpages { position: absolute; z-index: 3; inset: auto 0 100%; box-shadow: 0 -6px 16px #22282d1a; }
 }
 
-[aria-labelledby="faq-title"] { border-block-start: 1px solid var(--line); }
-[aria-labelledby="faq-title"] > details { margin-top: 0; border-block-end: 0; }
-[aria-labelledby="faq-title"] > details:first-of-type { border-block-start: 0; }
+.faq-band { background: var(--surface); }
+.faq-band details { margin-top: 0; border-block-end: 0; }
+.faq-band details:first-of-type { border-block-start: 0; }
