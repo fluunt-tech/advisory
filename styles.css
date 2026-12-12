@@ -162,7 +162,7 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 .portrait { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 .about p:not(.eyebrow) + p { margin-top: 12px; }
 .contact { background: var(--surface); }
-.footer a, .footer a:hover { text-decoration: none; }
+.footer a[href] { text-decoration: underline; text-underline-offset: .23em; }
 .footer { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-block: 25px; font-size: 14px; }
 .footer nav.footer-links { display: block; }
 .language-switch { font-weight: 400; }
