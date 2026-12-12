@@ -6,6 +6,13 @@ const english = document.documentElement.lang === "en";
 const openLabel = english ? "Open menu" : "Menü öffnen";
 const closeLabel = english ? "Close menu" : "Menü schließen";
 
+function arrangeLinks() {
+  const language = nav.querySelector(".language-switch");
+  const contact = nav.querySelector(".nav-contact");
+  if (mobile.matches) contact.after(language);
+  else language.after(contact);
+}
+
 function setMenu(open) {
   toggle.setAttribute("aria-expanded", String(open));
   toggle.setAttribute("aria-label", open ? closeLabel : openLabel);
@@ -13,6 +20,7 @@ function setMenu(open) {
 
 header.classList.add("menu-ready");
 toggle.hidden = false;
+arrangeLinks();
 
 toggle.addEventListener("click", () => {
   setMenu(toggle.getAttribute("aria-expanded") !== "true");
@@ -29,4 +37,7 @@ header.addEventListener("keydown", (event) => {
   }
 });
 
-mobile.addEventListener("change", () => setMenu(false));
+mobile.addEventListener("change", () => {
+  setMenu(false);
+  arrangeLinks();
+});
