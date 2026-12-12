@@ -164,7 +164,7 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 .contact { background: var(--surface); }
 .footer { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-block: 25px; font-size: 14px; }
 .footer nav.footer-links { display: block; }
-.language-switch { font-weight: 600; }
+.language-switch { font-weight: 400; }
 @media (max-width: 1000px) {
   .hero-copy { max-width: min(475px, 51%); }
   .header-inner nav { gap: 15px; }
@@ -308,6 +308,6 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
     padding: 8px 12px;
     border: 1px solid var(--line);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 400;
   }
 }
