@@ -217,6 +217,7 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   --badge-size: clamp(62px, 10vw, 82px);
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
   gap: 10px;
   width: fit-content;
 }
@@ -229,15 +230,24 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 }
 
 .certification-badge-ihk {
-  position: relative;
+  display: grid;
+  gap: 2px;
   width: var(--badge-size);
+  color: #35547f;
+  font-size: clamp(9px, 1.25vw, 11px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+.certification-badge-shield {
+  position: relative;
   aspect-ratio: 1;
   overflow: hidden;
 }
 /* Fill the tile with the shield while keeping the source image intact. */
-.certification-badge-ihk img {
+.certification-badge-shield img {
   position: absolute;
-  top: -3%;
+  top: -3.6%;
   left: -25%;
   width: 150%;
   max-width: none;
