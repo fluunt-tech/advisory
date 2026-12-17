@@ -213,13 +213,34 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 .references + .about { padding-top: 32px; border-top: 1px solid var(--line); }
 .certifications { margin-top: 24px; }
 .certifications h3 { margin: 0 0 12px; font-size: 20px; font-weight: 400; }
-.certification-badges { display: flex; flex-wrap: wrap; gap: 10px; width: fit-content; }
+.certification-badges {
+  --badge-size: clamp(62px, 10vw, 82px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: fit-content;
+}
 .certification-badges img {
   display: block;
-  width: clamp(62px, 10vw, 82px);
+  width: var(--badge-size);
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
+}
+
+.certification-badge-ihk {
+  position: relative;
+  width: var(--badge-size);
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+/* Fill the tile with the shield while keeping the source image intact. */
+.certification-badge-ihk img {
+  position: absolute;
+  top: -3%;
+  left: -25%;
+  width: 150%;
+  max-width: none;
 }
 
 .detail-hero { background: var(--surface); padding-block: clamp(42px, 7vw, 88px); }
