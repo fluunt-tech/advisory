@@ -378,7 +378,7 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 .fq-demo [data-flow="energy"] { --fq-flow-color: #fd17cc; }
 .fq-demo [data-flow="work"] { --fq-flow-color: #31b6fd; }
 .fq-demo fieldset[data-flow] { border-inline-start: 3px solid var(--fq-flow-color); }
-.fq-demo fieldset:focus-within {
+.fq-demo fieldset:has(input[data-state="rated"]:focus) {
   background: color-mix(in srgb, var(--fq-flow-color) 8%, white);
 }
 .fq-demo legend { padding-inline: 5px; font-weight: 600; }

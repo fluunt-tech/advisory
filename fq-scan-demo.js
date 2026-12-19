@@ -82,7 +82,9 @@
     const flowKey = flow.toLowerCase();
     const fieldset = document.createElement('fieldset');
     fieldset.dataset.flow = flowKey;
-    fieldset.addEventListener('focusin', () => setActiveFlow(flowKey));
+    fieldset.addEventListener('focusin', (event) => {
+      setActiveFlow(event.target.matches('input[data-state="rated"]') ? flowKey : null);
+    });
     const legend = document.createElement('legend');
     legend.textContent = `${flow} · ${lever}`;
     fieldset.append(legend);
@@ -131,7 +133,7 @@
         unknown.setAttribute('aria-pressed', String(state === 'unknown'));
         rating.textContent = text;
         if (refresh) {
-          setActiveFlow(flowKey);
+          setActiveFlow(state === 'rated' ? flowKey : null);
           renderRatings();
         }
       }
