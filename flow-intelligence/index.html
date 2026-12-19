@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Enterprise Flow Triangle mit Value, Work und Energy">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-fluunt.png">
-  <link rel="stylesheet" href="../styles.css?v=action-arrows&amp;network=4&amp;faq-lines=5&amp;footer=1&amp;flow-images=2&amp;mobile-menu=3&amp;bottom-links=2&amp;whitepaper=1&amp;fq-scan=12">
+  <link rel="stylesheet" href="../styles.css?v=action-arrows&amp;network=4&amp;faq-lines=5&amp;footer=1&amp;flow-images=2&amp;mobile-menu=3&amp;bottom-links=2&amp;whitepaper=1&amp;fq-scan=12&amp;flow-edges=1">
   <script src="../navigation.js?v=2" defer></script>
   <script defer src="/email-contact.js"></script>
   <script defer src="/fq-scan-demo.js?v=11"></script>
@@ -79,8 +79,8 @@
         </div>
       </section>
       <section aria-labelledby="flow-triangle">
-        <div class="wrap flow-illustrated">
-          <div>
+        <div class="wrap">
+          <div class="flow-edge-intro">
             <h2 id="flow-triangle">Enterprise Flow Triangle™ – Fluss sichtbar machen</h2>
             <p>Das Enterprise Flow Triangle verbindet drei Fragen:</p>
             <ul>
@@ -88,15 +88,50 @@
               <li><strong>Work:</strong> Wie greifen Beiträge, Entscheidungen und Abhängigkeiten über Teamgrenzen hinweg ineinander?</li>
               <li><strong>Energy:</strong> Wie stark sind die Beteiligten belastet und was gibt ihnen Rückhalt?</li>
             </ul>
-            <p>Die Position des Punkts zeigt das Verhältnis der drei Flüsse. Seine Größe steht für den Flow Quotient (FQ). Liegt der Punkt genau auf einer Kante, fehlt der gegenüberliegende Fluss:</p>
-            <ul>
-              <li><strong>Productive · Value + Work:</strong> Die Umsetzung liefert Kundennutzen, während die Beteiligten stark erschöpft sein können. Energy fehlt.</li>
-              <li><strong>Motivated · Value + Energy:</strong> Der Kundennutzen ist klar und die Beteiligten haben Energie. Offene Entscheidungen oder Abhängigkeiten blockieren die Umsetzung. Work fehlt.</li>
-              <li><strong>Operational · Energy + Work:</strong> Die Zusammenarbeit greift und das Tempo ist tragbar. Für Kunden entsteht kein erkennbarer Nutzen. Value fehlt.</li>
-            </ul>
+            <p>Die Position des Punkts zeigt das Verhältnis der drei Flüsse. Seine Größe steht für den Flow Quotient (FQ). Liegt der Punkt genau auf einer Kante, fehlt der gegenüberliegende Fluss.</p>
           </div>
-          <div class="flow-illustration">
-            <img src="../assets/flow-triangle.webp" width="1024" height="1024" alt="Dreieck aus Value, Work und Energy mit Deep Flow in der Mitte." loading="lazy" decoding="async">
+          <div class="flow-edge-examples">
+            <figure class="flow-edge-example">
+              <svg viewBox="176 234 672 454" aria-hidden="true">
+                <defs>
+                  <mask id="flow-edge-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+                    <rect width="1024" height="1024" fill="white"/>
+                    <rect x="474" y="488" width="76" height="77" fill="black"/>
+                    <rect x="433" y="568" width="155" height="30" fill="black"/>
+                  </mask>
+                  <g id="flow-edge-base">
+                    <image class="flow-edge-artwork" href="/assets/flow-triangle.webp" width="1024" height="1024" mask="url(#flow-edge-mask)"/>
+                    <circle cx="510.67" cy="528.17" r="32" fill="none" stroke="#000" stroke-width="2.5" stroke-dasharray="1 4" stroke-linecap="round"/>
+                  </g>
+                </defs>
+                <use href="#flow-edge-base"/>
+                <circle class="flow-edge-dot" cx="608.5" cy="471.75" r="18.5" fill="#000"/>
+              </svg>
+              <figcaption>
+                <h3>Productive · Value + Work</h3>
+                <p>Die Umsetzung liefert Kundennutzen, während die Beteiligten stark erschöpft sein können. Energy fehlt.</p>
+              </figcaption>
+            </figure>
+            <figure class="flow-edge-example">
+              <svg viewBox="176 234 672 454" aria-hidden="true">
+                <use href="#flow-edge-base"/>
+                <circle class="flow-edge-dot" cx="412.75" cy="471.75" r="18.5" fill="#000"/>
+              </svg>
+              <figcaption>
+                <h3>Motivated · Value + Energy</h3>
+                <p>Der Kundennutzen ist klar und die Beteiligten haben Energie. Offene Entscheidungen oder Abhängigkeiten blockieren die Umsetzung. Work fehlt.</p>
+              </figcaption>
+            </figure>
+            <figure class="flow-edge-example">
+              <svg viewBox="176 234 672 454" aria-hidden="true">
+                <use href="#flow-edge-base"/>
+                <circle class="flow-edge-dot" cx="510.75" cy="641" r="18.5" fill="#000"/>
+              </svg>
+              <figcaption>
+                <h3>Operational · Energy + Work</h3>
+                <p>Die Zusammenarbeit greift und das Tempo ist tragbar. Für Kunden entsteht kein erkennbarer Nutzen. Value fehlt.</p>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
