@@ -23,10 +23,10 @@
   <meta property="og:image:alt" content="Enterprise Flow Triangle mit Value, Work und Energy">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-fluunt.png">
-  <link rel="stylesheet" href="../styles.css?v=action-arrows&amp;network=4&amp;faq-lines=5&amp;footer=1&amp;flow-images=2&amp;mobile-menu=3&amp;bottom-links=2&amp;whitepaper=1&amp;fq-scan=3">
+  <link rel="stylesheet" href="../styles.css?v=action-arrows&amp;network=4&amp;faq-lines=5&amp;footer=1&amp;flow-images=2&amp;mobile-menu=3&amp;bottom-links=2&amp;whitepaper=1&amp;fq-scan=4">
   <script src="../navigation.js?v=2" defer></script>
   <script defer src="/email-contact.js"></script>
-  <script defer src="/fq-scan-demo.js?v=2"></script>
+  <script defer src="/fq-scan-demo.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt</a>
@@ -147,17 +147,16 @@
             <h3 id="fq-demo-title">Demo-FQ-Scan</h3>
             <p>Beziehe die 27 Aussagen auf ein konkretes Produktvorhaben und die letzten vier Wochen. Deine Antworten bleiben im Browser und werden nicht gespeichert.</p>
             <button type="button" class="text-link fq-demo-example"></button>
-            <details class="fq-demo-survey">
-              <summary>27 Aussagen beantworten</summary>
-              <form>
+            <div class="fq-demo-layout">
+              <div class="fq-demo-result" role="region" aria-labelledby="fq-demo-result-title"></div>
+              <details class="fq-demo-survey">
+                <summary>27 Aussagen beantworten</summary>
                 <div class="fq-demo-questions"></div>
-                <button class="button" type="submit"></button>
-                <p class="fq-demo-status" role="status"></p>
-              </form>
-            </details>
-            <div class="fq-demo-result" hidden></div>
+              </details>
+            </div>
             <details class="fq-demo-method">
               <summary>So wird das Ergebnis berechnet</summary>
+              <p>Der gestrichelte Kreis markiert Deep Flow (FQ 42). Nicht bewertete Felder gehen nicht in die Berechnung ein.</p>
               <p>Pro Fluss bilden wir den Mittelwert der bewerteten Felder auf der Skala von 0 bis 4. Für die Position im Dreieck erhält jede Ecke ein Gewicht proportional zu diesem Mittelwert. Liegt ein Fluss bei null, fällt der Punkt auf die gegenüberliegende Kante.</p>
               <p>Der Demo-FQ gewichtet den Durchschnitt der drei Flüsse und den schwächsten Fluss gleich und skaliert das Ergebnis auf 0 bis 42. Die Punktfläche wächst mit dem FQ. Nur wenn alle 27 Felder mit 4 bewertet sind, ergibt sich FQ 42. Diese Berechnung dient der Orientierung in der Demo.</p>
             </details>
