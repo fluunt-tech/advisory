@@ -6,7 +6,7 @@
   const copy = isGerman ? {
     dimensions: ['Einzelperson', 'Team', 'Organisation'],
     choices: ['0 – Trifft gar nicht zu', '1 – Trifft eher nicht zu', '2 – Trifft teilweise zu', '3 – Trifft überwiegend zu', '4 – Trifft vollständig zu'],
-    choose: 'Antwort auswählen',
+    choose: 'Noch nicht bewertet',
     unknown: 'Kann ich nicht beurteilen',
     calculate: 'Ergebnis anzeigen',
     example: 'Beispielergebnis ansehen',
@@ -22,7 +22,7 @@
   } : {
     dimensions: ['Individual', 'Team', 'Organization'],
     choices: ['0 – Does not apply at all', '1 – Mostly does not apply', '2 – Partly applies', '3 – Mostly applies', '4 – Fully applies'],
-    choose: 'Select an answer',
+    choose: 'Not rated yet',
     unknown: 'Unable to assess',
     calculate: 'Show my result',
     example: 'View a sample result',
@@ -86,22 +86,77 @@
     const legend = document.createElement('legend');
     legend.textContent = `${flows[Math.floor(index / 3)]} · ${lever}`;
     fieldset.append(legend);
-    const selects = (isGerman ? german : english).map((question, dimension) => {
+    const sliders = (isGerman ? german : english).map((question, dimension) => {
+      const field = document.createElement('div');
+      field.className = 'fq-demo-rating';
+      const slider = document.createElement('input');
+      slider.type = 'range';
+      slider.id = `fq-rating-${index}-${dimension}`;
+      slider.min = '0';
+      slider.max = '4';
+      slider.step = '1';
+      slider.value = '2';
+
       const label = document.createElement('label');
+      label.htmlFor = slider.id;
       const heading = document.createElement('strong');
       heading.textContent = copy.dimensions[dimension];
       const statement = document.createElement('span');
       statement.textContent = question;
-      const select = document.createElement('select');
-      select.add(new Option(copy.choose, ''));
-      copy.choices.forEach((choice, score) => select.add(new Option(choice, String(score))));
-      select.add(new Option(copy.unknown, 'unknown'));
-      label.append(heading, statement, select);
-      fieldset.append(label);
-      return select;
+      label.append(heading, statement);
+
+      const marks = document.createElement('div');
+      marks.className = 'fq-demo-rating-marks';
+      marks.setAttribute('aria-hidden', 'true');
+      for (let score = 0; score <= 4; score++) {
+        const mark = document.createElement('span');
+        mark.textContent = score;
+        marks.append(mark);
+      }
+
+      const rating = document.createElement('span');
+      rating.className = 'fq-demo-rating-value';
+      rating.setAttribute('aria-hidden', 'true');
+
+      const unknown = document.createElement('button');
+      unknown.className = 'fq-demo-rating-unknown';
+      unknown.type = 'button';
+      unknown.textContent = copy.unknown;
+      unknown.setAttribute('aria-label', `${copy.unknown} · ${copy.dimensions[dimension]} · ${lever}`);
+
+      function updateRating(state) {
+        slider.dataset.state = state;
+        const text = state === 'rated' ? copy.choices[Number(slider.value)]
+          : state === 'unknown' ? copy.unknown : copy.choose;
+        slider.setAttribute('aria-valuetext', text);
+        unknown.setAttribute('aria-pressed', String(state === 'unknown'));
+        rating.textContent = text;
+      }
+
+      slider.addEventListener('input', () => updateRating('rated'));
+      slider.addEventListener('pointerup', () => updateRating('rated'));
+      slider.addEventListener('keydown', (event) => {
+        if (event.key === ' ' || event.key === 'Enter') {
+          event.preventDefault();
+          updateRating('rated');
+        }
+      });
+      slider.addEventListener('keyup', (event) => {
+        if (['Home', 'End', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+          updateRating('rated');
+        }
+      });
+      unknown.addEventListener('click', () => {
+        updateRating(slider.dataset.state === 'unknown' ? 'unrated' : 'unknown');
+      });
+
+      updateRating('unrated');
+      field.append(label, slider, marks, rating, unknown);
+      fieldset.append(field);
+      return slider;
     });
     survey.append(fieldset);
-    return selects;
+    return sliders;
   });
   const example = section.querySelector('.fq-demo-example');
   example.textContent = copy.example;
@@ -166,9 +221,9 @@
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const groups = [[], [], []];
-    inputs.forEach((selects, index) => {
-      selects.forEach(({ value }) => {
-        if (value !== '' && value !== 'unknown') groups[Math.floor(index / 3)].push(Number(value));
+    inputs.forEach((sliders, index) => {
+      sliders.forEach((slider) => {
+        if (slider.dataset.state === 'rated') groups[Math.floor(index / 3)].push(Number(slider.value));
       });
     });
     const scan = scoreScan(groups);
