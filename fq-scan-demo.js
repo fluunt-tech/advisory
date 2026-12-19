@@ -74,9 +74,13 @@
   const survey = section.querySelector('.fq-demo-questions');
 
   const inputs = levers.map(([lever, german, english], index) => {
+    const flow = flows[Math.floor(index / 3)];
+    const flowKey = flow.toLowerCase();
     const fieldset = document.createElement('fieldset');
+    fieldset.dataset.flow = flowKey;
+    fieldset.addEventListener('focusin', () => setActiveFlow(flowKey));
     const legend = document.createElement('legend');
-    legend.textContent = `${flows[Math.floor(index / 3)]} · ${lever}`;
+    legend.textContent = `${flow} · ${lever}`;
     fieldset.append(legend);
     const sliders = (isGerman ? german : english).map((question, dimension) => {
       const field = document.createElement('div');
@@ -123,7 +127,10 @@
         slider.setAttribute('aria-valuetext', text);
         unknown.setAttribute('aria-pressed', String(state === 'unknown'));
         rating.textContent = text;
-        if (refresh) renderRatings();
+        if (refresh) {
+          setActiveFlow(flowKey);
+          renderRatings();
+        }
       }
 
       slider.addEventListener('input', () => updateRating('rated'));
@@ -177,9 +184,9 @@
       <svg class="fq-demo-triangle" viewBox="0 0 500 370" aria-hidden="true">
         <path d="M250 58 L95 326 H405 Z" fill="none" stroke="currentColor" stroke-width="2"/>
         <g stroke="#fff" stroke-width="2">
-          <circle cx="250" cy="58" r="13" fill="#f3c928"/>
-          <circle cx="95" cy="326" r="13" fill="#fd17cc"/>
-          <circle cx="405" cy="326" r="13" fill="#31b6fd"/>
+          <circle class="fq-demo-vertex" data-flow="value" cx="250" cy="58" r="13"/>
+          <circle class="fq-demo-vertex" data-flow="energy" cx="95" cy="326" r="13"/>
+          <circle class="fq-demo-vertex" data-flow="work" cx="405" cy="326" r="13"/>
         </g>
         <g fill="currentColor" text-anchor="middle" font-size="16" font-weight="600">
           <text x="250" y="31">VALUE</text>
@@ -193,7 +200,7 @@
         <circle class="fq-demo-dot" r="0" fill="currentColor" visibility="hidden"/>
       </svg>
       <div class="fq-demo-values">
-        <dl>${flows.map((flow) => `<div><dt>${flow}</dt><dd></dd></div>`).join('')}</dl>
+        <dl>${flows.map((flow) => `<div data-flow="${flow.toLowerCase()}"><dt>${flow}</dt><dd></dd></div>`).join('')}</dl>
         <div class="fq-demo-score"><strong></strong><span>42 = Deep Flow</span></div>
       </div>
       </div>
@@ -206,6 +213,12 @@
   const dot = result.querySelector('.fq-demo-dot');
   const coverage = result.querySelector('.fq-demo-coverage');
   const note = result.querySelector('.fq-demo-result-note');
+
+  function setActiveFlow(flow) {
+    result.querySelectorAll('[data-flow]').forEach((item) => {
+      item.classList.toggle('is-active', item.dataset.flow === flow);
+    });
+  }
 
   function showResult(scan, isExample) {
     const { averages, count, fq, position, radius } = scan;
@@ -236,6 +249,7 @@
   }
 
   example.addEventListener('click', () => {
+    setActiveFlow(null);
     showResult(scoreScan([
       [3, 4, 3, 3, 4, 3, 3, 4, 3],
       [2, 1, 2, 2, 1, 2, 1, 2, 1],
