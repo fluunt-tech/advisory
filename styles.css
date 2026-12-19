@@ -391,7 +391,7 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 .fq-demo-result {
   margin-top: 22px;
   padding: clamp(13px, 3vw, 24px);
-  background: #eef2fc;
+  background: var(--surface);
   color: #172635;
 }
 .fq-demo-result h3 { scroll-margin-top: calc(var(--header-height) + 1rem); }
