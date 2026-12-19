@@ -62,13 +62,17 @@
   ];
 
   const flows = ['Value', 'Energy', 'Work'];
+  // Coordinates from the original 1024 × 1024 triangle artwork, in flow order.
   const vertices = [
-    { x: 250, y: 58 },
-    { x: 95, y: 326 },
-    { x: 405, y: 326 },
+    { x: 510.5, y: 302.5 },
+    { x: 315, y: 641 },
+    { x: 706.5, y: 641 },
   ];
-  const center = { x: 250, y: (58 + 326 * 2) / 3 };
-  const maxRadius = 23;
+  const center = {
+    x: vertices.reduce((sum, vertex) => sum + vertex.x, 0) / vertices.length,
+    y: vertices.reduce((sum, vertex) => sum + vertex.y, 0) / vertices.length,
+  };
+  const maxRadius = 32;
   const number = new Intl.NumberFormat(isGerman ? 'de-DE' : 'en', { maximumFractionDigits: 1 });
   const result = section.querySelector('.fq-demo-result');
   const survey = section.querySelector('.fq-demo-questions');
@@ -180,23 +184,17 @@
   result.innerHTML = `
       <h3 id="fq-demo-result-title"></h3>
       <div class="fq-demo-plot">
-      <svg class="fq-demo-triangle" viewBox="0 0 500 370" aria-hidden="true">
-        <path d="M250 58 L95 326 H405 Z" fill="none" stroke="currentColor" stroke-width="2"/>
-        <g stroke="#fff" stroke-width="2">
-          <circle class="fq-demo-vertex" data-flow="value" cx="250" cy="58" r="16.5"/>
-          <circle class="fq-demo-vertex" data-flow="energy" cx="95" cy="326" r="16.5"/>
-          <circle class="fq-demo-vertex" data-flow="work" cx="405" cy="326" r="16.5"/>
-        </g>
-        <g fill="currentColor" text-anchor="middle" font-size="16" font-weight="600">
-          <text x="250" y="31">VALUE</text>
-          <text x="45" y="332">ENERGY</text>
-          <text x="450" y="332">WORK</text>
-          <text x="250" y="353">OPERATIONAL</text>
-          <text transform="translate(158 183) rotate(-60)">MOTIVATED</text>
-          <text transform="translate(342 183) rotate(60)">PRODUCTIVE</text>
-        </g>
-        <circle class="fq-demo-reference" cx="${center.x}" cy="${center.y}" r="${maxRadius}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="1 4" stroke-linecap="round"/>
-        <circle class="fq-demo-dot" r="0" fill="currentColor" visibility="hidden"/>
+      <svg class="fq-demo-triangle" viewBox="176 234 672 454" aria-hidden="true">
+        <defs>
+          <mask id="fq-demo-artwork-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+            <rect width="1024" height="1024" fill="white"/>
+            <rect x="474" y="488" width="76" height="77" fill="black"/>
+            <rect class="fq-demo-label-mask" x="433" y="568" width="155" height="30" fill="black"/>
+          </mask>
+        </defs>
+        <image class="fq-demo-artwork" href="/assets/flow-triangle.webp" width="1024" height="1024" mask="url(#fq-demo-artwork-mask)"/>
+        <circle class="fq-demo-reference" cx="${center.x}" cy="${center.y}" r="${maxRadius}" fill="none" stroke="#000" stroke-width="2.5" stroke-dasharray="1 4" stroke-linecap="round"/>
+        <circle class="fq-demo-dot" r="0" fill="#000" visibility="hidden"/>
       </svg>
       <div class="fq-demo-values">
         <dl>${flows.map((flow) => `<div data-flow="${flow.toLowerCase()}"><dt>${flow}</dt><dd></dd></div>`).join('')}</dl>
@@ -210,6 +208,8 @@
   const flowValues = [...result.querySelectorAll('dd')];
   const fqText = result.querySelector('.fq-demo-score strong');
   const dot = result.querySelector('.fq-demo-dot');
+  const reference = result.querySelector('.fq-demo-reference');
+  const labelMask = result.querySelector('.fq-demo-label-mask');
   const coverage = result.querySelector('.fq-demo-coverage');
   const note = result.querySelector('.fq-demo-result-note');
 
@@ -228,6 +228,8 @@
     fqText.textContent = fq === null ? 'FQ – / 42' : `FQ ${number.format(fq)} / 42`;
     fqText.setAttribute('aria-label', `${copy.score}: ${fq === null ? copy.choose : fqText.textContent}`);
     dot.setAttribute('visibility', position ? 'visible' : 'hidden');
+    reference.setAttribute('visibility', fq === 42 ? 'hidden' : 'visible');
+    labelMask.setAttribute('visibility', fq === 42 ? 'hidden' : 'visible');
     if (position) {
       dot.setAttribute('cx', position.x);
       dot.setAttribute('cy', position.y);
