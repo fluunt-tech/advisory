@@ -461,7 +461,6 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 }
 .fq-demo-values dl .is-active {
   border-inline-start-color: var(--fq-flow-color);
-  background: color-mix(in srgb, var(--fq-flow-color) 12%, var(--surface));
   font-weight: 700;
 }
 .fq-demo-values dd { margin: 0; font-weight: 600; white-space: nowrap; }
