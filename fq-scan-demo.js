@@ -8,7 +8,7 @@
     choices: ['0 – Trifft gar nicht zu', '1 – Trifft eher nicht zu', '2 – Trifft teilweise zu', '3 – Trifft überwiegend zu', '4 – Trifft vollständig zu'],
     choose: 'Noch nicht bewertet',
     unknown: 'Kann ich nicht beurteilen',
-    example: 'Beispielergebnis ansehen',
+    example: 'Beispiel laden',
     heading: 'Dein Flow Pattern',
     exampleHeading: 'Beispiel für ein Flow Pattern',
     coverage: (count) => `${count} von 27 Feldern bewertet`,
@@ -21,7 +21,7 @@
     choices: ['0 – Does not apply at all', '1 – Mostly does not apply', '2 – Partly applies', '3 – Mostly applies', '4 – Fully applies'],
     choose: 'Not rated yet',
     unknown: 'Unable to assess',
-    example: 'View a sample result',
+    example: 'Load sample answers',
     heading: 'Your Flow Pattern',
     exampleHeading: 'Sample Flow Pattern',
     coverage: (count) => `${count} of 27 fields rated`,
@@ -202,7 +202,13 @@
       updateRating('rated', false);
       field.append(label, track, marks, rating, unknown);
       fieldset.append(field);
-      return slider;
+      return {
+        slider,
+        loadRating(value) {
+          slider.value = String(value);
+          updateRating('rated', false);
+        },
+      };
     });
     survey.append(fieldset);
     return sliders;
@@ -285,23 +291,25 @@
     note.textContent = fq === null ? copy.missing : !position ? copy.noPosition : count < 27 ? copy.partial : '';
   }
 
-  function renderRatings() {
+  function renderRatings(isExample = false) {
     const groups = [[], [], []];
     inputs.forEach((sliders, index) => {
-      sliders.forEach((slider) => {
+      sliders.forEach(({ slider }) => {
         if (slider.dataset.state === 'rated') groups[Math.floor(index / 3)].push(Number(slider.value));
       });
     });
-    showResult(scoreScan(groups), false);
+    showResult(scoreScan(groups), isExample);
   }
 
   example.addEventListener('click', () => {
+    const sample = [
+      3, 4, 3, 3, 4, 3, 3, 4, 3,
+      2, 1, 2, 2, 1, 2, 1, 2, 1,
+      4, 4, 3, 4, 4, 4, 4, 3, 4,
+    ];
+    inputs.flat().forEach((input, index) => input.loadRating(sample[index]));
     setActiveFlow(null);
-    showResult(scoreScan([
-      [3, 4, 3, 3, 4, 3, 3, 4, 3],
-      [2, 1, 2, 2, 1, 2, 1, 2, 1],
-      [4, 4, 3, 4, 4, 4, 4, 3, 4],
-    ]), true);
+    renderRatings(true);
   });
   renderRatings();
   section.hidden = false;
