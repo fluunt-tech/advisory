@@ -153,8 +153,54 @@
         updateRating(slider.dataset.state === 'unknown' ? 'rated' : 'unknown');
       });
 
+      const track = document.createElement('div');
+      track.className = 'fq-demo-rating-track';
+      const gestureTarget = document.createElement('span');
+      gestureTarget.className = 'fq-demo-rating-gesture';
+      gestureTarget.setAttribute('aria-hidden', 'true');
+      track.append(slider, gestureTarget);
+
+      let gesture;
+      function setRatingFromPointer(clientX) {
+        const { left, width } = gestureTarget.getBoundingClientRect();
+        // Keep the first and last steps reachable just inside the ends of the track.
+        const inset = 8;
+        const fraction = Math.max(0, Math.min(1, (clientX - left - inset) / (width - 2 * inset)));
+        const value = String(Math.round(fraction * Number(slider.max)));
+        if (slider.value !== value || slider.dataset.state !== 'rated') {
+          slider.value = value;
+          updateRating('rated');
+        }
+      }
+
+      gestureTarget.addEventListener('pointerdown', (event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        const isTouch = event.pointerType === 'touch';
+        gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, sliding: !isTouch };
+        gestureTarget.setPointerCapture(event.pointerId);
+        if (!isTouch) {
+          slider.focus({ preventScroll: true });
+          setRatingFromPointer(event.clientX);
+        }
+      });
+      gestureTarget.addEventListener('pointermove', (event) => {
+        if (gesture?.id !== event.pointerId) return;
+        if (!gesture.sliding) {
+          const horizontal = Math.abs(event.clientX - gesture.x);
+          const vertical = Math.abs(event.clientY - gesture.y);
+          if (vertical >= 10 && vertical >= horizontal) {
+            gesture = null;
+            return;
+          }
+          if (horizontal < 10 || horizontal <= vertical) return;
+          gesture.sliding = true;
+        }
+        setRatingFromPointer(event.clientX);
+      });
+      gestureTarget.addEventListener('lostpointercapture', () => { gesture = null; });
+
       updateRating('rated', false);
-      field.append(label, slider, marks, rating, unknown);
+      field.append(label, track, marks, rating, unknown);
       fieldset.append(field);
       return slider;
     });

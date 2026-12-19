@@ -389,6 +389,18 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   gap: 6px;
 }
 .fq-demo-rating label { flex: 1; }
+.fq-demo-rating-track { position: relative; display: flex; }
+.fq-demo-rating-gesture, .fq-demo-touch-hint { display: none; }
+@media (any-pointer: coarse) {
+  .fq-demo-rating-gesture {
+    display: block;
+    position: absolute;
+    inset: 0;
+    touch-action: pan-y pinch-zoom;
+    cursor: pointer;
+  }
+  .fq-demo-touch-hint { display: block; margin-top: 6px; color: var(--muted); font-size: .88rem; }
+}
 .fq-demo-rating input[type="range"] {
   width: 100%;
   min-height: 28px;
