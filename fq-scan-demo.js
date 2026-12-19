@@ -122,8 +122,7 @@
 
       function updateRating(state, refresh = true) {
         slider.dataset.state = state;
-        const text = state === 'rated' ? copy.choices[Number(slider.value)]
-          : state === 'unknown' ? copy.unknown : copy.choose;
+        const text = state === 'rated' ? copy.choices[Number(slider.value)] : copy.unknown;
         slider.setAttribute('aria-valuetext', text);
         unknown.setAttribute('aria-pressed', String(state === 'unknown'));
         rating.textContent = text;
@@ -147,10 +146,10 @@
         }
       });
       unknown.addEventListener('click', () => {
-        updateRating(slider.dataset.state === 'unknown' ? 'unrated' : 'unknown');
+        updateRating(slider.dataset.state === 'unknown' ? 'rated' : 'unknown');
       });
 
-      updateRating('unrated', false);
+      updateRating('rated', false);
       field.append(label, slider, marks, rating, unknown);
       fieldset.append(field);
       return slider;
