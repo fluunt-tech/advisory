@@ -82,9 +82,6 @@
     const flowKey = flow.toLowerCase();
     const fieldset = document.createElement('fieldset');
     fieldset.dataset.flow = flowKey;
-    fieldset.addEventListener('focusin', (event) => {
-      setActiveFlow(event.target.matches('input[data-state="rated"]') ? flowKey : null);
-    });
     const legend = document.createElement('legend');
     legend.textContent = `${flow} · ${lever}`;
     fieldset.append(legend);
@@ -132,10 +129,7 @@
         slider.setAttribute('aria-valuetext', text);
         unknown.setAttribute('aria-pressed', String(state === 'unknown'));
         rating.textContent = text;
-        if (refresh) {
-          setActiveFlow(state === 'rated' ? flowKey : null);
-          renderRatings();
-        }
+        if (refresh) renderRatings();
       }
 
       slider.addEventListener('input', () => updateRating('rated'));
@@ -251,7 +245,7 @@
         <circle class="fq-demo-dot" r="0" fill="#000" visibility="hidden"/>
       </svg>
       <div class="fq-demo-values">
-        <dl>${flows.map((flow) => `<div data-flow="${flow.toLowerCase()}"><dt>${flow}</dt><dd></dd></div>`).join('')}</dl>
+        <dl>${flows.map((flow) => `<div><dt>${flow}</dt><dd></dd></div>`).join('')}</dl>
         <div class="fq-demo-score"><strong></strong><span>42 = Deep Flow</span></div>
       </div>
       </div>
@@ -266,12 +260,6 @@
   const labelMask = result.querySelector('.fq-demo-label-mask');
   const coverage = result.querySelector('.fq-demo-coverage');
   const note = result.querySelector('.fq-demo-result-note');
-
-  function setActiveFlow(flow) {
-    result.querySelectorAll('.fq-demo-values [data-flow]').forEach((item) => {
-      item.classList.toggle('is-active', item.dataset.flow === flow);
-    });
-  }
 
   function showResult(scan, isExample) {
     const { averages, count, fq, position, radius } = scan;
@@ -310,7 +298,6 @@
       4, 4, 3, 4, 4, 4, 4, 3, 4,
     ];
     inputs.flat().forEach((input, index) => input.loadRating(sample[index]));
-    setActiveFlow(null);
     renderRatings(true);
   });
   renderRatings();
