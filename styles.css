@@ -263,6 +263,23 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 .flow-explainer p + p, .flow-explainer h2 + p { margin-top: 14px; }
 .flow-explainer ul { padding-inline-start: 1.25em; color: var(--muted); }
 .flow-explainer li + li { margin-top: .4em; }
+.flow-whitepaper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-top: clamp(30px, 5vw, 56px);
+  padding: clamp(20px, 4vw, 34px);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--yellow);
+  background: #fff;
+  scroll-margin-top: 110px;
+}
+.flow-whitepaper > div { flex: 1 1 390px; }
+.flow-explainer .flow-whitepaper h2 { font-size: clamp(27px, 3.4vw, 40px); }
+.flow-whitepaper p:last-child { color: var(--muted); line-height: 1.6; }
+.flow-whitepaper .button { max-width: 100%; }
 .flow-illustrated { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; gap: clamp(24px, 4vw, 52px); }
 .detail-hero-inner.flow-illustrated { align-items: center; }
 .flow-illustration { width: 100%; max-width: 640px; margin-inline: auto; }
