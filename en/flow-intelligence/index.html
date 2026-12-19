@@ -23,9 +23,10 @@
   <meta property="og:image:alt" content="Enterprise Flow Triangle with Value, Work and Energy">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="96x96" href="../../assets/favicon-fluunt.png">
-  <link rel="stylesheet" href="../../styles.css?v=action-arrows&amp;network=4&amp;faq-lines=5&amp;footer=1&amp;flow-images=2&amp;mobile-menu=3&amp;bottom-links=2&amp;whitepaper=1">
+  <link rel="stylesheet" href="../../styles.css?v=action-arrows&amp;network=4&amp;faq-lines=5&amp;footer=1&amp;flow-images=2&amp;mobile-menu=3&amp;bottom-links=2&amp;whitepaper=1&amp;fq-scan=1">
   <script src="../../navigation.js?v=2" defer></script>
   <script defer src="/email-contact.js"></script>
+  <script defer src="/fq-scan-demo.js?v=1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -148,6 +149,27 @@
             <p>The <strong>FQ Scan</strong> is a survey based on the fields of the FQ Navigator. The <strong>Team FQ Scan</strong> covers individuals in their project roles, the team and its points of interaction with others. The <strong>Enterprise FQ Scan</strong> looks for recurring patterns across teams and organizational areas.</p>
             <p>The result determines both the position and size of the dot in the Enterprise Flow Triangle™. The responses help teams and leaders use the FQ Lens to examine what may be behind the pattern.</p>
           </div>
+        </div>
+        <div class="wrap">
+          <section class="fq-demo" id="fq-scan-demo" aria-labelledby="fq-demo-title" hidden>
+            <h3 id="fq-demo-title">Demo FQ Scan</h3>
+            <p>Answer the 27 statements with one product initiative and the past four weeks in mind. Your answers stay in your browser and are not saved.</p>
+            <button type="button" class="text-link fq-demo-example"></button>
+            <details class="fq-demo-survey">
+              <summary>Answer the 27 statements</summary>
+              <form>
+                <div class="fq-demo-questions"></div>
+                <button class="button" type="submit"></button>
+                <p class="fq-demo-status" role="status"></p>
+              </form>
+            </details>
+            <div class="fq-demo-result" hidden></div>
+            <details class="fq-demo-method">
+              <summary>How the result is calculated</summary>
+              <p>For each flow, we average the fields you rated on the 0–4 scale. The dot’s position is a weighted average of the three corners, using those flow scores as weights. A flow score of zero puts the dot on the opposite edge.</p>
+              <p>The demo FQ gives equal weight to the average of all three flows and the weakest flow, then scales the result from 0 to 42. The dot’s area grows with the FQ. FQ 42 is reached only when all 27 fields are rated 4. The calculation is for orientation in this demo.</p>
+            </details>
+          </section>
         </div>
       </section>
       <section aria-labelledby="flow-quotient">

@@ -352,3 +352,72 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
     font-weight: 400;
   }
 }
+
+.fq-demo {
+  max-width: 860px;
+  margin-top: clamp(26px, 4vw, 42px);
+  padding: clamp(18px, 4vw, 32px);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--yellow);
+  background: #fff;
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+.fq-demo-example { margin-top: 12px; padding: 0; border: 0; background: none; color: var(--ink); }
+.fq-demo-survey, .fq-demo-method { margin-top: 18px; }
+.fq-demo summary { cursor: pointer; font-weight: 600; }
+.fq-demo fieldset {
+  min-inline-size: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+}
+.fq-demo legend { padding-inline: 5px; font-weight: 600; }
+.fq-demo label { display: flex; flex-direction: column; min-width: 0; gap: 6px; }
+.fq-demo label span { flex: 1; }
+.fq-demo select {
+  width: 100%;
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.fq-demo button.button { border: 0; }
+.fq-demo-status:not(:empty) { margin-top: 10px; }
+.fq-demo-result {
+  margin-top: 22px;
+  padding: clamp(13px, 3vw, 24px);
+  background: #eef2fc;
+  color: #172635;
+}
+.fq-demo-result h3 { scroll-margin-top: calc(var(--header-height) + 1rem); }
+.fq-demo-result p:first-of-type { margin-top: 14px; }
+.fq-demo-triangle { display: block; width: min(100%, 520px); margin-inline: auto; }
+.fq-demo-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid #87909a;
+}
+.fq-demo-values dl { margin: 0; padding: 12px; }
+.fq-demo-values dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; }
+.fq-demo-values dd { margin: 0; font-weight: 600; }
+.fq-demo-score {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding: 12px;
+  border-inline-start: 1px solid #87909a;
+  text-align: center;
+}
+.fq-demo-score strong { font-size: clamp(19px, 3vw, 29px); }
+@media (max-width: 760px) {
+  .fq-demo fieldset { grid-template-columns: 1fr; }
+}
+@media (max-width: 430px) {
+  .fq-demo-values { grid-template-columns: 1fr; }
+  .fq-demo-score { border-inline-start: 0; border-top: 1px solid #87909a; }
+}

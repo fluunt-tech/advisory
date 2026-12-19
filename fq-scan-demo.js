@@ -1,0 +1,190 @@
+(() => {
+  const section = document.querySelector('#fq-scan-demo');
+  if (!section) return;
+
+  const isGerman = document.documentElement.lang.startsWith('de');
+  const copy = isGerman ? {
+    dimensions: ['Einzelperson', 'Team', 'Organisation'],
+    choices: ['0 – Trifft gar nicht zu', '1 – Trifft eher nicht zu', '2 – Trifft teilweise zu', '3 – Trifft überwiegend zu', '4 – Trifft vollständig zu'],
+    choose: 'Antwort auswählen',
+    unknown: 'Kann ich nicht beurteilen',
+    calculate: 'Ergebnis anzeigen',
+    example: 'Beispielergebnis ansehen',
+    heading: 'Dein Flow Pattern',
+    exampleHeading: 'Beispiel für ein Flow Pattern',
+    results: 'Die Punktlage zeigt das Verhältnis der drei Flüsse. Die Punktfläche steht für den Demo-FQ. Der gestrichelte Kreis markiert Deep Flow, FQ 42.',
+    coverage: (count) => `${count} von 27 Feldern bewertet`,
+    partial: 'Die Auswertung beruht auf einer unvollständigen Einschätzung.',
+    missing: 'Bitte bewerte mindestens ein Feld in jedem Fluss. Für „Kann ich nicht beurteilen“ wird kein Wert eingesetzt.',
+    noPosition: 'Alle drei Flüsse liegen bei null. Eine relative Punktlage lässt sich daraus nicht bestimmen.',
+    score: 'Demo Flow Quotient',
+    flow: 'Flow of',
+  } : {
+    dimensions: ['Individual', 'Team', 'Organization'],
+    choices: ['0 – Does not apply at all', '1 – Mostly does not apply', '2 – Partly applies', '3 – Mostly applies', '4 – Fully applies'],
+    choose: 'Select an answer',
+    unknown: 'Unable to assess',
+    calculate: 'Show my result',
+    example: 'View a sample result',
+    heading: 'Your Flow Pattern',
+    exampleHeading: 'Sample Flow Pattern',
+    results: 'The dot’s position shows the balance of the three flows. Its area represents the demo FQ. The dotted circle marks Deep Flow, FQ 42.',
+    coverage: (count) => `${count} of 27 fields rated`,
+    partial: 'This result is based on a partial assessment.',
+    missing: 'Rate at least one field in each flow. Answers marked “Unable to assess” are excluded.',
+    noPosition: 'All three flows are zero, so there is no relative position to plot.',
+    score: 'Demo Flow Quotient',
+    flow: 'Flow of',
+  };
+
+  const levers = [
+    ['Clarify Purpose',
+      ['Ich kann benennen, welchen Nutzen mein Beitrag zum Produkt stiftet.', 'Wir verfolgen ein gemeinsames Ziel für den Kundennutzen.', 'Für das Vorhaben ist klar, welche Verbesserung das Produkt für seine Kunden erreichen soll.'],
+      ['I can explain how my contribution benefits the product.', 'We pursue a shared customer outcome.', 'The improvement the product should deliver for customers is clear.']],
+    ['Set Priorities',
+      ['Ich weiß, welcher meiner Beiträge gerade Vorrang hat.', 'Wir stimmen unsere Prioritäten mit den Teams ab, von deren Arbeit wir abhängen.', 'Bei widersprüchlichen Prioritäten gibt es eine verbindliche Entscheidung darüber, was Vorrang hat.'],
+      ['I know which of my contributions takes priority right now.', 'We align priorities with the teams we depend on.', 'When priorities conflict, there is a clear decision about what takes precedence.']],
+    ['Enhance Adaptation',
+      ['Neue Rückmeldungen zum Produkt fließen in meine laufende Arbeit ein.', 'Wir passen unseren Plan an, wenn wir Neues über den Kundenbedarf lernen.', 'Neue Erkenntnisse zum Kundennutzen können ändern, wofür im Vorhaben Kapazität bereitgestellt wird.'],
+      ['I use new product feedback in my work.', 'We adapt our plan as we learn more about customer needs.', 'New evidence about customer value can change how capacity is allocated.']],
+    ['Foster Ownership',
+      ['Mein Entscheidungsspielraum entspricht der Verantwortung, die ich trage.', 'Verantwortung ist in unserem Team fair verteilt.', 'Entscheidungen, die mehrere Teams betreffen, werden rechtzeitig von den zuständigen Rollen getroffen.'],
+      ['My decision authority matches my responsibilities.', 'Responsibility is distributed fairly in our team.', 'The people accountable for cross-team decisions make them on time.']],
+    ['Enable Co-Creation',
+      ['Ich hole die Sicht der Betroffenen ein, solange sich mein Vorschlag noch ändern lässt.', 'Wir sprechen Spannungen an, die unsere Zusammenarbeit beeinträchtigen.', 'Betroffene Teams können gemeinsame Entscheidungen mitgestalten, solange diese noch offen sind.'],
+      ['I seek input from people affected while my proposal can still change.', 'We talk about tensions that disrupt our collaboration.', 'Affected teams can influence shared decisions while they are still open.']],
+    ['Activate Strengths',
+      ['Ich kann meine Stärken bei Aufgaben einsetzen, die für das Produkt wichtig sind.', 'Wir bringen die passenden Fähigkeiten zusammen, wenn wir sie brauchen.', 'Für die im Vorhaben benötigte Expertise steht ausreichend Zeit zur Verfügung.'],
+      ['I use my strengths on work that matters to the product.', 'We bring the right skills together when we need them.', 'Enough time is available for the specialists the initiative needs.']],
+    ['Optimize Processes',
+      ['Ich mache wiederkehrende Hindernisse in meiner Arbeit sichtbar.', 'Wir arbeiten mit den beteiligten Teams daran, wiederkehrende Wartezeiten an Übergaben zu verringern.', 'Engpässe im Gesamtablauf werden über die Grenzen einzelner Teams hinweg bearbeitet.'],
+      ['I make recurring obstacles in my work visible.', 'We work with the teams involved to reduce recurring waits at handoffs.', 'Bottlenecks in the overall delivery process are addressed across team boundaries.']],
+    ['Refine Practices',
+      ['Ich kann die für meinen Beitrag maßgebliche Arbeitsweise verlässlich anwenden.', 'Wir nutzen mit den beteiligten Teams gemeinsame Kriterien für Übergaben.', 'Gemeinsame Standards lassen begründete Anpassungen an die Arbeit der Teams zu.'],
+      ['I can reliably use the working practice that matters to my contribution.', 'We share handoff criteria with the teams involved.', 'Shared standards allow teams to adapt their practices when there is a clear reason.']],
+    ['Build Learning',
+      ['Ich vergleiche die beobachtete Wirkung meiner Arbeit mit meiner Erwartung.', 'Wir erproben konkrete Verbesserungen aus der gemeinsamen Reflexion.', 'Erkenntnisse aus einem Team fließen in die Arbeitsweisen anderer beteiligter Teams ein.'],
+      ['I compare what happened with what I expected my work to achieve.', 'We test improvements that come out of reflecting together.', 'Lessons from one team inform the practices of other teams involved.']],
+  ];
+
+  const flows = ['Value', 'Energy', 'Work'];
+  const vertices = [
+    { x: 250, y: 58 },
+    { x: 95, y: 326 },
+    { x: 405, y: 326 },
+  ];
+  const center = { x: 250, y: (58 + 326 * 2) / 3 };
+  const maxRadius = 23;
+  const number = new Intl.NumberFormat(isGerman ? 'de-DE' : 'en', { maximumFractionDigits: 1 });
+  const result = section.querySelector('.fq-demo-result');
+  const status = section.querySelector('.fq-demo-status');
+  const survey = section.querySelector('.fq-demo-questions');
+  const form = section.querySelector('form');
+
+  const inputs = levers.map(([lever, german, english], index) => {
+    const fieldset = document.createElement('fieldset');
+    const legend = document.createElement('legend');
+    legend.textContent = `${flows[Math.floor(index / 3)]} · ${lever}`;
+    fieldset.append(legend);
+    const selects = (isGerman ? german : english).map((question, dimension) => {
+      const label = document.createElement('label');
+      const heading = document.createElement('strong');
+      heading.textContent = copy.dimensions[dimension];
+      const statement = document.createElement('span');
+      statement.textContent = question;
+      const select = document.createElement('select');
+      select.add(new Option(copy.choose, ''));
+      copy.choices.forEach((choice, score) => select.add(new Option(choice, String(score))));
+      select.add(new Option(copy.unknown, 'unknown'));
+      label.append(heading, statement, select);
+      fieldset.append(label);
+      return select;
+    });
+    survey.append(fieldset);
+    return selects;
+  });
+  const example = section.querySelector('.fq-demo-example');
+  example.textContent = copy.example;
+  const submit = section.querySelector('button[type="submit"]');
+  submit.textContent = copy.calculate;
+  section.hidden = false;
+
+  function scoreScan(ratings) {
+    if (ratings.some((group) => group.length === 0)) return null;
+
+    const averages = ratings.map((group) => group.reduce((sum, score) => sum + score, 0) / group.length);
+    const total = averages.reduce((sum, average) => sum + average, 0);
+    const count = ratings.reduce((sum, group) => sum + group.length, 0);
+    const raw = 42 * (total / 3 + Math.min(...averages)) / 8;
+    const fq = count === 27 && raw === 42 ? 42 : Math.min(41.9, Math.round(raw * 10) / 10);
+    const position = total === 0 ? null : vertices.reduce((point, vertex, index) => {
+      const weight = averages[index] / total;
+      return { x: point.x + weight * vertex.x, y: point.y + weight * vertex.y };
+    }, { x: 0, y: 0 });
+
+    return { averages, count, fq, position, radius: maxRadius * Math.sqrt(fq / 42) };
+  }
+
+  function showResult(scan, isExample) {
+    const { averages, count, fq, position, radius } = scan;
+    const point = position
+      ? `<circle class="fq-demo-dot" cx="${position.x}" cy="${position.y}" r="${radius}" fill="currentColor"/>`
+      : '';
+    result.innerHTML = `
+      <h3 tabindex="-1">${isExample ? copy.exampleHeading : copy.heading}</h3>
+      <svg class="fq-demo-triangle" viewBox="0 0 500 370" aria-hidden="true">
+        <path d="M250 58 L95 326 H405 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <g stroke="#fff" stroke-width="2">
+          <circle cx="250" cy="58" r="13" fill="#f3c928"/>
+          <circle cx="95" cy="326" r="13" fill="#fd17cc"/>
+          <circle cx="405" cy="326" r="13" fill="#31b6fd"/>
+        </g>
+        <g fill="currentColor" text-anchor="middle" font-size="16" font-weight="600">
+          <text x="250" y="31">VALUE</text>
+          <text x="45" y="332">ENERGY</text>
+          <text x="450" y="332">WORK</text>
+          <text x="250" y="353">OPERATIONAL</text>
+          <text transform="translate(158 183) rotate(-60)">MOTIVATED</text>
+          <text transform="translate(342 183) rotate(60)">PRODUCTIVE</text>
+        </g>
+        <circle class="fq-demo-reference" cx="${center.x}" cy="${center.y}" r="${maxRadius}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="1 4" stroke-linecap="round"/>
+        ${point}
+      </svg>
+      <div class="fq-demo-values">
+        <dl>${flows.map((flow, index) => `<div><dt>${copy.flow} ${flow}</dt><dd>${number.format(averages[index])} / 4</dd></div>`).join('')}</dl>
+        <div class="fq-demo-score"><span>${copy.score}</span><strong>FQ ${number.format(fq)} / 42</strong><span>42 = Deep Flow</span></div>
+      </div>
+      <p>${copy.results}</p>
+      ${position ? '' : `<p>${copy.noPosition}</p>`}
+      <p>${copy.coverage(count)}${count < 27 ? `. ${copy.partial}` : '.'}</p>
+    `;
+    status.textContent = '';
+    result.hidden = false;
+    result.querySelector('h3').focus();
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const groups = [[], [], []];
+    inputs.forEach((selects, index) => {
+      selects.forEach(({ value }) => {
+        if (value !== '' && value !== 'unknown') groups[Math.floor(index / 3)].push(Number(value));
+      });
+    });
+    const scan = scoreScan(groups);
+    if (scan) {
+      showResult(scan, false);
+    } else {
+      result.hidden = true;
+      status.textContent = copy.missing;
+    }
+  });
+
+  example.addEventListener('click', () => {
+    showResult(scoreScan([
+      [3, 4, 3, 3, 4, 3, 3, 4, 3],
+      [2, 1, 2, 2, 1, 2, 1, 2, 1],
+      [4, 4, 3, 4, 4, 4, 4, 3, 4],
+    ]), true);
+  });
+})();
