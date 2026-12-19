@@ -183,9 +183,9 @@
       <svg class="fq-demo-triangle" viewBox="0 0 500 370" aria-hidden="true">
         <path d="M250 58 L95 326 H405 Z" fill="none" stroke="currentColor" stroke-width="2"/>
         <g stroke="#fff" stroke-width="2">
-          <circle class="fq-demo-vertex" data-flow="value" cx="250" cy="58" r="13"/>
-          <circle class="fq-demo-vertex" data-flow="energy" cx="95" cy="326" r="13"/>
-          <circle class="fq-demo-vertex" data-flow="work" cx="405" cy="326" r="13"/>
+          <circle class="fq-demo-vertex" data-flow="value" cx="250" cy="58" r="16.5"/>
+          <circle class="fq-demo-vertex" data-flow="energy" cx="95" cy="326" r="16.5"/>
+          <circle class="fq-demo-vertex" data-flow="work" cx="405" cy="326" r="16.5"/>
         </g>
         <g fill="currentColor" text-anchor="middle" font-size="16" font-weight="600">
           <text x="250" y="31">VALUE</text>
@@ -214,7 +214,7 @@
   const note = result.querySelector('.fq-demo-result-note');
 
   function setActiveFlow(flow) {
-    result.querySelectorAll('[data-flow]').forEach((item) => {
+    result.querySelectorAll('.fq-demo-values [data-flow]').forEach((item) => {
       item.classList.toggle('is-active', item.dataset.flow === flow);
     });
   }
