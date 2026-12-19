@@ -396,7 +396,15 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   accent-color: var(--fq-flow-color);
   cursor: pointer;
 }
-.fq-demo-rating input:not([data-state="rated"]) { accent-color: #777e85; }
+.fq-demo-rating input[data-state="unknown"] {
+  appearance: none;
+  background: linear-gradient(#a5a8aa, #a5a8aa) center / 100% 5px no-repeat;
+}
+.fq-demo-rating input[data-state="unknown"]::-webkit-slider-runnable-track { background: transparent; }
+.fq-demo-rating input[data-state="unknown"]::-webkit-slider-thumb { opacity: 0; }
+.fq-demo-rating input[data-state="unknown"]::-moz-range-track { background: transparent; }
+.fq-demo-rating input[data-state="unknown"]::-moz-range-progress { background: transparent; }
+.fq-demo-rating input[data-state="unknown"]::-moz-range-thumb { opacity: 0; }
 .fq-demo-rating-marks {
   display: flex;
   justify-content: space-between;
