@@ -514,6 +514,12 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 }
 .fq-demo-explanation::backdrop { background: rgb(35 39 43 / 45%); }
 .fq-demo-explanation p { margin: 12px 0 16px; }
+.fq-demo-explanation { max-height: calc(100dvh - 32px); }
+.fq-demo-explanation h4 { margin: 16px 0 6px; font-size: 1rem; }
+.fq-demo-explanation h4 + p, .fq-demo-explanation .fq-demo-dimensions { margin-top: 6px; }
+.fq-demo-explanation .fq-demo-dimensions { padding-inline-start: 1.15em; }
+.fq-demo-explanation .fq-demo-assessment-note { color: var(--muted); font-size: .9rem; }
+
 .fq-demo-explanation .button { border: 0; }
 
 @media (min-width: 1000px) {

@@ -31,38 +31,62 @@
     score: 'Demo Flow Quotient',
   };
 
-  const interpretation = isGerman ? {
-    title: 'Was zeigt der Dot?',
+  const assessment = isGerman ? {
+    title: 'Ergebnis einschätzen',
     close: 'Schließen',
-    incomplete: (names) => `Für ${names} fehlt noch eine Bewertung. Deshalb lässt sich noch kein Dot berechnen.`,
-    deepFlow: 'Der Dot liegt im Zentrum und hat seine maximale Größe. Value, Energy und Work erreichen jeweils 4 von 4. FQ 42 steht für Deep Flow.',
-    balanced: 'Der Dot liegt in der Mitte, weil alle drei Flüsse gleich bewertet sind.',
-    corner: (name) => `Der Dot liegt an der Ecke ${name}. Nur dieser Fluss hat einen Wert über null.`,
-    edge: (name, missing) => `Der Dot liegt auf der ${name}-Kante. Der gegenüberliegende Fluss ${missing} liegt bei null.`,
-    uneven: (strongest, weakest) => `Der Dot liegt außerhalb der Mitte. Die höchsten Werte entfallen auf ${strongest}, die niedrigsten auf ${weakest}.`,
+    dimensions: 'Einzelperson, Team und Organisation',
+    investigate: 'Ansatzpunkt für die FQ Lens',
+    incomplete: (names) => `Für ${names} fehlen Bewertungen. Ein Gesamtbild ist noch nicht möglich.`,
+    deepFlow: 'Value, Energy und Work sind durchgängig stark bewertet. In dieser Einschätzung entspricht das Deep Flow mit FQ 42.',
+    balanced: 'Value, Energy und Work sind gleich bewertet.',
+    corner: (name) => `Nur ${name} ist ausgeprägt. Die beiden anderen Flüsse liegen bei null.`,
+    edge: (name, missing) => `Das Ergebnis zeigt das Muster ${name}. ${missing} liegt bei null.`,
+    uneven: (strongest, weakest) => `Die höchsten Bewertungen entfallen auf ${strongest}, die niedrigsten auf ${weakest}. Das zeigt, welcher Fluss im Verhältnis zu den anderen zurückbleibt.`,
     edgeMeaning: [
       'Zusammenarbeit und Energie sind vorhanden, aber der Kundennutzen bleibt in dieser Einschätzung aus.',
       'Die Umsetzung liefert Nutzen, aber für die Beteiligten fehlt die Energie, um sie zu tragen.',
       'Kundennutzen und Energie sind vorhanden, aber die Beiträge greifen in der Umsetzung nicht ineinander.',
     ],
-    size: (score) => `Die Punktfläche entspricht einem Demo-FQ von ${score} von 42. Sie zeigt, wie stark die drei Flüsse insgesamt ausgeprägt sind. Ein schwacher Fluss zieht den FQ nach unten.`,
-    zero: 'Der Demo-FQ beträgt 0 von 42.',
+    score: (score) => `Der Demo-FQ liegt bei ${score} von 42.`,
+    missingDimension: 'Keine Bewertung',
+    dimensionScore: (score, count) => `${score} von 4 (${count} von 9 Feldern bewertet)`,
+    weakestHere: (names) => `Die niedrigsten Werte in dieser Dimension entfallen auf ${names}.`,
+    balanceAcross: 'Die Flüsse sind in dieser Dimension gleich bewertet.',
+    sameRatings: 'Die bewerteten Felder unterscheiden sich bisher nicht. Es zeichnet sich kein einzelner vorrangiger Ansatzpunkt ab.',
+    field: (flow, lever, dimension, score) => `Ein möglicher Startpunkt ist ${flow} · ${lever} · ${dimension} (${score} von 4).`,
+    dimensionGap: (flow, dimension, score, other, otherScore) => `Bei ${flow} liegt ${dimension} mit ${score} von 4 unter ${other} mit ${otherScore} von 4. Das ist ein Hinweis darauf, in welcher Dimension die Schwierigkeit sichtbar wird.`,
+    discuss: (statement) => `Besprecht anhand einer konkreten Situation, warum diese Aussage wenig Zustimmung bekommt. „${statement}“`,
+    noRatedFields: 'Sobald Felder bewertet sind, kann die FQ Lens zeigen, wo sich ein genauerer Blick lohnt.',
+    caution: 'Die Bewertungen zeigen, wo sich Unterschiede bemerkbar machen. Ob dort auch die Ursache liegt, lässt sich im Gespräch prüfen.',
+    sample: 'Diese Einschätzung beruht auf den geladenen Beispielwerten.',
   } : {
-    title: 'What does the dot show?',
+    title: 'View assessment',
     close: 'Close',
-    incomplete: (names) => `There are no ratings for ${names} yet, so there is no dot to plot.`,
-    deepFlow: 'The dot is centered and at its maximum size. Value, Energy and Work each score 4 out of 4. FQ 42 represents Deep Flow.',
-    balanced: 'The dot is centered because all three flows have the same rating.',
-    corner: (name) => `The dot is at the ${name} corner. Only this flow scores above zero.`,
-    edge: (name, missing) => `The dot is on the ${name} edge. The opposite flow, ${missing}, scores zero.`,
-    uneven: (strongest, weakest) => `The dot is off center because the flows are rated differently. The highest ratings are for ${strongest}, and the lowest are for ${weakest}.`,
+    dimensions: 'Individual, Team and Organization',
+    investigate: 'Where to look with the FQ Lens',
+    incomplete: (names) => `Ratings are missing for ${names}, so there is no overall assessment yet.`,
+    deepFlow: 'Value, Energy and Work are all rated highly. In this assessment, that represents Deep Flow at FQ 42.',
+    balanced: 'Value, Energy and Work are rated equally.',
+    corner: (name) => `Only ${name} is present. The other two flows score zero.`,
+    edge: (name, missing) => `The result shows the ${name} pattern, with ${missing} at zero.`,
+    uneven: (strongest, weakest) => `The highest ratings are for ${strongest}, and the lowest are for ${weakest}. This shows which flow is falling behind relative to the others.`,
     edgeMeaning: [
       'Collaboration and energy are present, but this assessment shows no customer value.',
       'Delivery creates customer value, but people lack the energy to sustain it.',
       'Customer value and energy are present, but contributions do not come together in delivery.',
     ],
-    size: (score) => `The dot’s area represents a demo FQ of ${score} out of 42. It shows the overall strength of the three flows. A weak flow lowers the FQ.`,
-    zero: 'The demo FQ is 0 out of 42.',
+    score: (score) => `The demo FQ is ${score} out of 42.`,
+    missingDimension: 'No ratings',
+    dimensionScore: (score, count) => `${score} out of 4 (${count} of 9 fields rated)`,
+    weakestHere: (names) => `The lowest ratings here are for ${names}.`,
+    balanceAcross: 'The flows have equal ratings in this dimension.',
+    sameRatings: 'The rated fields have the same score so far. No single field stands out as the next place to look.',
+    field: (flow, lever, dimension, score) => `One place to start is ${flow} · ${lever} · ${dimension} (${score} out of 4).`,
+    dimensionGap: (flow, dimension, score, other, otherScore) => `For ${flow}, ${dimension} scores ${score} out of 4 compared with ${other} at ${otherScore}. That helps locate where the difficulty is showing up.`,
+    discuss: (statement) => `Use a concrete situation to explore why this statement received a low rating. “${statement}”`,
+    noRatedFields: 'Once fields are rated, the FQ Lens can help identify where to look more closely.',
+    caution: 'The ratings show where differences appear. A conversation can help establish what is causing them.',
+    sample: 'This assessment uses the loaded sample ratings.',
   };
 
   const levers = [
@@ -286,11 +310,16 @@
       </div>
       <p class="fq-demo-coverage"></p>
       <p class="fq-demo-result-note"></p>
-      <button type="button" class="text-link fq-demo-explain" aria-haspopup="dialog">${interpretation.title}</button>
+      <button type="button" class="text-link fq-demo-explain" aria-haspopup="dialog">${assessment.title}</button>
       <dialog class="fq-demo-explanation" aria-labelledby="fq-demo-explanation-title" aria-describedby="fq-demo-explanation-text">
-        <h3 id="fq-demo-explanation-title">${interpretation.title}</h3>
+        <h3 id="fq-demo-explanation-title">${assessment.title}</h3>
         <p id="fq-demo-explanation-text"></p>
-        <form method="dialog"><button class="button" autofocus>${interpretation.close}</button></form>
+        <h4>${assessment.dimensions}</h4>
+        <ul class="fq-demo-dimensions"></ul>
+        <h4>${assessment.investigate}</h4>
+        <p class="fq-demo-next-step"></p>
+        <p class="fq-demo-assessment-note"></p>
+        <form method="dialog"><button class="button" autofocus>${assessment.close}</button></form>
       </dialog>
     `;
   const resultTitle = result.querySelector('h3');
@@ -306,33 +335,98 @@
   const explanation = dialog.querySelector('p');
   result.querySelector('.fq-demo-explain').addEventListener('click', () => dialog.showModal());
 
-  function describeDot({ averages, fq, position, count }) {
+  const dimensionSummary = dialog.querySelector('.fq-demo-dimensions');
+  const nextStep = dialog.querySelector('.fq-demo-next-step');
+  const assessmentNote = dialog.querySelector('.fq-demo-assessment-note');
+
+  function describePattern({ averages, fq, position }) {
     const namesWith = (value) => flows.filter((_, index) => averages[index] === value);
-    if (fq === null) return interpretation.incomplete(list.format(namesWith(null)));
-    if (!position) return `${copy.noPosition} ${interpretation.zero}`;
-    if (fq === 42) return interpretation.deepFlow;
+    if (fq === null) return assessment.incomplete(list.format(namesWith(null)));
+    if (!position) return `${copy.noPosition} ${assessment.score(number.format(fq))}`;
+    if (fq === 42) return assessment.deepFlow;
 
     const zeroFlows = namesWith(0);
     const highest = Math.max(...averages);
     const lowest = Math.min(...averages);
-    let place;
+    let pattern;
     if (zeroFlows.length === 2) {
-      place = interpretation.corner(namesWith(highest)[0]);
+      pattern = assessment.corner(namesWith(highest)[0]);
     } else if (zeroFlows.length === 1) {
       const edgesOppositeFlow = ['Operational', 'Productive', 'Motivated'];
       const opposite = averages.indexOf(0);
-      place = `${interpretation.edge(edgesOppositeFlow[opposite], zeroFlows[0])} ${interpretation.edgeMeaning[opposite]}`;
+      pattern = `${assessment.edge(edgesOppositeFlow[opposite], zeroFlows[0])} ${assessment.edgeMeaning[opposite]}`;
     } else if (highest === lowest) {
-      place = interpretation.balanced;
+      pattern = assessment.balanced;
     } else {
-      place = interpretation.uneven(list.format(namesWith(highest)), list.format(namesWith(lowest)));
+      pattern = assessment.uneven(list.format(namesWith(highest)), list.format(namesWith(lowest)));
     }
-    const parts = [place, interpretation.size(number.format(fq))];
-    if (count < 27) parts.push(copy.partial);
-    return parts.join(' ');
+    return `${pattern} ${assessment.score(number.format(fq))}`;
   }
 
-  function showResult(scan, isExample) {
+  function mean(fields) {
+    return fields.length ? fields.reduce((sum, field) => sum + field.value, 0) / fields.length : null;
+  }
+
+  function renderAssessment(scan, ratedFields, isExample) {
+    const groups = copy.dimensions.map((name, dimension) => {
+      const fields = ratedFields.filter((field) => field.dimension === dimension);
+      const scores = flows.map((_, flow) => mean(fields.filter((field) => field.flow === flow)));
+      return { name, fields, scores };
+    });
+    explanation.textContent = describePattern(scan);
+    dimensionSummary.replaceChildren(...groups.map(({ name, fields, scores }) => {
+      const item = document.createElement('li');
+      const heading = document.createElement('strong');
+      heading.textContent = name;
+      item.append(heading);
+      if (!fields.length) {
+        item.append(` · ${assessment.missingDimension}`);
+        return item;
+      }
+      const assessed = scores.filter((score) => score !== null);
+      const min = Math.min(...assessed);
+      const max = Math.max(...assessed);
+      const lowNames = flows.filter((_, flow) => scores[flow] === min);
+      const signal = min < max ? assessment.weakestHere(list.format(lowNames))
+        : assessed.length === 3 ? assessment.balanceAcross : '';
+      item.append(` · ${assessment.dimensionScore(number.format(mean(fields)), fields.length)}. ${signal}`);
+      return item;
+    }));
+
+    const ratedFlows = scan.averages.filter((value) => value !== null);
+    const weakestFlow = Math.min(...ratedFlows);
+    const focusFields = ratedFields.filter(({ flow }) => scan.averages[flow] === weakestFlow);
+    const focus = focusFields.reduce((lowest, field) => {
+      if (!lowest || field.value < lowest.value) return field;
+      if (field.value === lowest.value && groups[field.dimension].scores[field.flow] < groups[lowest.dimension].scores[lowest.flow]) return field;
+      return lowest;
+    }, null);
+    const parts = [];
+    if (!focus) {
+      parts.push(assessment.noRatedFields);
+    } else if (ratedFields.every((field) => field.value === focus.value)) {
+      parts.push(assessment.sameRatings);
+    } else {
+      const { flow, dimension, lever, value } = focus;
+      const candidates = groups.filter((group) => group.scores[flow] !== null);
+      const strongest = candidates.reduce((best, group) => group.scores[flow] > best.scores[flow] ? group : best);
+      const focusScore = groups[dimension].scores[flow];
+      const bestScore = strongest.scores[flow];
+      if (number.format(focusScore) !== number.format(bestScore)) {
+        parts.push(assessment.dimensionGap(flows[flow], copy.dimensions[dimension], number.format(focusScore), strongest.name, number.format(bestScore)));
+      }
+      parts.push(assessment.field(flows[flow], lever, copy.dimensions[dimension], number.format(value)));
+      parts.push(assessment.discuss(focus.statement));
+    }
+    nextStep.textContent = parts.join(' ');
+    assessmentNote.textContent = [
+      isExample ? assessment.sample : '',
+      scan.count < 27 ? copy.partial : '',
+      assessment.caution,
+    ].filter(Boolean).join(' ');
+  }
+
+  function showResult(scan, isExample, ratedFields) {
     const { averages, count, fq, position, radius } = scan;
     resultTitle.textContent = isExample ? copy.exampleHeading : copy.heading;
     flowValues.forEach((value, index) => {
@@ -348,19 +442,25 @@
       dot.setAttribute('cy', position.y);
       dot.setAttribute('r', radius);
     }
-    explanation.textContent = describeDot(scan);
+    renderAssessment(scan, ratedFields, isExample);
     coverage.textContent = copy.coverage(count);
     note.textContent = fq === null ? copy.missing : !position ? copy.noPosition : count < 27 ? copy.partial : '';
   }
 
   function renderRatings(isExample = false) {
     const groups = [[], [], []];
+    const ratedFields = [];
     inputs.forEach((sliders, index) => {
-      sliders.forEach(({ slider }) => {
-        if (slider.dataset.state === 'rated') groups[Math.floor(index / 3)].push(Number(slider.value));
+      const flow = Math.floor(index / 3);
+      const [lever, german, english] = levers[index];
+      sliders.forEach(({ slider }, dimension) => {
+        if (slider.dataset.state !== 'rated') return;
+        const value = Number(slider.value);
+        groups[flow].push(value);
+        ratedFields.push({ flow, dimension, lever, value, statement: (isGerman ? german : english)[dimension] });
       });
     });
-    showResult(scoreScan(groups), isExample);
+    showResult(scoreScan(groups), isExample, ratedFields);
   }
 
   example.addEventListener('click', () => {
