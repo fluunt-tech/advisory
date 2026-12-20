@@ -42,12 +42,12 @@
     unrated: '– = keine Bewertung',
     investigate: 'Ansatzpunkt für die FQ Lens',
     incomplete: (names) => `Für ${names} fehlen Bewertungen. Ein Gesamtbild ist noch nicht möglich.`,
-    deepFlow: 'Value, Energy und Work sind durchgängig stark bewertet. In dieser Einschätzung entspricht das Deep Flow mit FQ 42.',
-    balanced: 'Value, Energy und Work sind insgesamt ausgewogen.',
-    slightLean: (name, weaker, others) => `Tendiert leicht zu ${name}. ${weaker} liegt knapp unter ${others}.`,
-    lean: (name, weaker, others) => `Tendiert zu ${name}. ${weaker} ist schwächer bewertet als ${others}.`,
-    corner: (name) => `Nur ${name} ist ausgeprägt. Die beiden anderen Flows liegen bei null.`,
-    edge: (name, missing) => `Das Ergebnis zeigt das Muster ${name}. ${missing} liegt bei null.`,
+    deepFlow: 'Flow of Value, Flow of Energy und Flow of Work sind durchgängig stark bewertet. In dieser Einschätzung entspricht das Deep Flow mit FQ 42.',
+    balanced: 'Flow of Value, Flow of Energy und Flow of Work sind insgesamt ausgewogen.',
+    slightLean: (name, weaker, others) => `Tendiert leicht zu ${name}. Der ${weaker} liegt knapp unter ${others}.`,
+    lean: (name, weaker, others) => `Tendiert zu ${name}. Der ${weaker} ist schwächer bewertet als ${others}.`,
+    corner: (name) => `Nur der ${name} ist ausgeprägt. Die beiden anderen Flows liegen bei null.`,
+    edge: (name, missing) => `Das Ergebnis zeigt das Muster ${name}. Der ${missing} liegt bei null.`,
     uneven: (strongest, weakest) => `Die höchsten Bewertungen entfallen auf ${strongest}, die niedrigsten auf ${weakest}. Das zeigt, welcher Flow im Verhältnis zu den anderen zurückbleibt.`,
     edgeMeaning: [
       'Zusammenarbeit und Energie sind vorhanden, aber der Kundennutzen bleibt in dieser Einschätzung aus.',
@@ -78,12 +78,12 @@
     unrated: '– = no rating',
     investigate: 'Where to look with the FQ Lens',
     incomplete: (names) => `Ratings are missing for ${names}, so there is no overall assessment yet.`,
-    deepFlow: 'Value, Energy and Work are all rated highly. In this assessment, that represents Deep Flow at FQ 42.',
-    balanced: 'Value, Energy and Work are broadly balanced.',
-    slightLean: (name, weaker, others) => `Leans slightly toward ${name}. ${weaker} is rated slightly lower than ${others}.`,
-    lean: (name, weaker, others) => `Leans toward ${name}. ${weaker} is rated lower than ${others}.`,
-    corner: (name) => `Only ${name} is present. The other two flows score zero.`,
-    edge: (name, missing) => `The result shows the ${name} pattern, with ${missing} at zero.`,
+    deepFlow: 'Flow of Value, Flow of Energy and Flow of Work are all rated highly. In this assessment, that represents Deep Flow at FQ 42.',
+    balanced: 'Flow of Value, Flow of Energy and Flow of Work are broadly balanced.',
+    slightLean: (name, weaker, others) => `Leans slightly toward ${name}. The ${weaker} is rated slightly lower than ${others}.`,
+    lean: (name, weaker, others) => `Leans toward ${name}. The ${weaker} is rated lower than ${others}.`,
+    corner: (name) => `Only the ${name} is present. The other two flows score zero.`,
+    edge: (name, missing) => `The result shows the ${name} pattern, with the ${missing} at zero.`,
     uneven: (strongest, weakest) => `The highest ratings are for ${strongest}, and the lowest are for ${weakest}. This shows which flow is falling behind relative to the others.`,
     edgeMeaning: [
       'Collaboration and energy are present, but this assessment shows no customer value.',
@@ -135,7 +135,8 @@
       ['I compare what happened with what I expected my work to achieve.', 'We test improvements that come out of reflecting together.', 'Lessons from one team inform the practices of other teams involved.']],
   ];
 
-  const flows = ['Value', 'Energy', 'Work'];
+  const flowKeys = ['value', 'energy', 'work'];
+  const flows = flowKeys.map((key) => 'Flow of ' + key[0].toUpperCase() + key.slice(1));
   const edgesOppositeFlow = ['Operational', 'Productive', 'Motivated'];
   // Coordinates from the original 1024 × 1024 triangle artwork, in flow order.
   const vertices = [
@@ -154,10 +155,10 @@
   const survey = section.querySelector('.fq-demo-questions');
 
   const inputs = levers.map(([lever, german, english], index) => {
-    const flow = flows[Math.floor(index / 3)];
-    const flowKey = flow.toLowerCase();
+    const flowIndex = Math.floor(index / 3);
+    const flow = flows[flowIndex];
     const fieldset = document.createElement('fieldset');
-    fieldset.dataset.flow = flowKey;
+    fieldset.dataset.flow = flowKeys[flowIndex];
     const legend = document.createElement('legend');
     legend.textContent = `${flow} · ${lever}`;
     fieldset.append(legend);
