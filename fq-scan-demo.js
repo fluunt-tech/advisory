@@ -31,6 +31,40 @@
     score: 'Demo Flow Quotient',
   };
 
+  const interpretation = isGerman ? {
+    title: 'Was zeigt der Dot?',
+    close: 'Schließen',
+    incomplete: (names) => `Für ${names} fehlt noch eine Bewertung. Deshalb lässt sich noch kein Dot berechnen.`,
+    deepFlow: 'Der Dot liegt im Zentrum und hat seine maximale Größe. Value, Energy und Work erreichen jeweils 4 von 4. FQ 42 steht für Deep Flow.',
+    balanced: 'Der Dot liegt in der Mitte, weil alle drei Flüsse gleich bewertet sind.',
+    corner: (name) => `Der Dot liegt an der Ecke ${name}. Nur dieser Fluss hat einen Wert über null.`,
+    edge: (name, missing) => `Der Dot liegt auf der ${name}-Kante. Der gegenüberliegende Fluss ${missing} liegt bei null.`,
+    uneven: (strongest, weakest) => `Der Dot liegt außerhalb der Mitte. Die höchsten Werte entfallen auf ${strongest}, die niedrigsten auf ${weakest}.`,
+    edgeMeaning: [
+      'Zusammenarbeit und Energie sind vorhanden, aber der Kundennutzen bleibt in dieser Einschätzung aus.',
+      'Die Umsetzung liefert Nutzen, aber für die Beteiligten fehlt die Energie, um sie zu tragen.',
+      'Kundennutzen und Energie sind vorhanden, aber die Beiträge greifen in der Umsetzung nicht ineinander.',
+    ],
+    size: (score) => `Die Punktfläche entspricht einem Demo-FQ von ${score} von 42. Sie zeigt, wie stark die drei Flüsse insgesamt ausgeprägt sind. Ein schwacher Fluss zieht den FQ nach unten.`,
+    zero: 'Der Demo-FQ beträgt 0 von 42.',
+  } : {
+    title: 'What does the dot show?',
+    close: 'Close',
+    incomplete: (names) => `There are no ratings for ${names} yet, so there is no dot to plot.`,
+    deepFlow: 'The dot is centered and at its maximum size. Value, Energy and Work each score 4 out of 4. FQ 42 represents Deep Flow.',
+    balanced: 'The dot is centered because all three flows have the same rating.',
+    corner: (name) => `The dot is at the ${name} corner. Only this flow scores above zero.`,
+    edge: (name, missing) => `The dot is on the ${name} edge. The opposite flow, ${missing}, scores zero.`,
+    uneven: (strongest, weakest) => `The dot is off center because the flows are rated differently. The highest ratings are for ${strongest}, and the lowest are for ${weakest}.`,
+    edgeMeaning: [
+      'Collaboration and energy are present, but this assessment shows no customer value.',
+      'Delivery creates customer value, but people lack the energy to sustain it.',
+      'Customer value and energy are present, but contributions do not come together in delivery.',
+    ],
+    size: (score) => `The dot’s area represents a demo FQ of ${score} out of 42. It shows the overall strength of the three flows. A weak flow lowers the FQ.`,
+    zero: 'The demo FQ is 0 out of 42.',
+  };
+
   const levers = [
     ['Clarify Purpose',
       ['Ich kann benennen, welchen Nutzen mein Beitrag zum Produkt stiftet.', 'Wir verfolgen ein gemeinsames Ziel für den Kundennutzen.', 'Für das Vorhaben ist klar, welche Verbesserung das Produkt für seine Kunden erreichen soll.'],
@@ -74,6 +108,7 @@
   };
   const maxRadius = 32;
   const number = new Intl.NumberFormat(isGerman ? 'de-DE' : 'en', { maximumFractionDigits: 1 });
+  const list = new Intl.ListFormat(isGerman ? 'de-DE' : 'en');
   const result = section.querySelector('.fq-demo-result');
   const survey = section.querySelector('.fq-demo-questions');
 
@@ -251,6 +286,12 @@
       </div>
       <p class="fq-demo-coverage"></p>
       <p class="fq-demo-result-note"></p>
+      <button type="button" class="text-link fq-demo-explain" aria-haspopup="dialog">${interpretation.title}</button>
+      <dialog class="fq-demo-explanation" aria-labelledby="fq-demo-explanation-title" aria-describedby="fq-demo-explanation-text">
+        <h3 id="fq-demo-explanation-title">${interpretation.title}</h3>
+        <p id="fq-demo-explanation-text"></p>
+        <form method="dialog"><button class="button" autofocus>${interpretation.close}</button></form>
+      </dialog>
     `;
   const resultTitle = result.querySelector('h3');
   const flowValues = [...result.querySelectorAll('dd')];
@@ -260,6 +301,36 @@
   const labelMask = result.querySelector('.fq-demo-label-mask');
   const coverage = result.querySelector('.fq-demo-coverage');
   const note = result.querySelector('.fq-demo-result-note');
+
+  const dialog = result.querySelector('dialog');
+  const explanation = dialog.querySelector('p');
+  result.querySelector('.fq-demo-explain').addEventListener('click', () => dialog.showModal());
+
+  function describeDot({ averages, fq, position, count }) {
+    const namesWith = (value) => flows.filter((_, index) => averages[index] === value);
+    if (fq === null) return interpretation.incomplete(list.format(namesWith(null)));
+    if (!position) return `${copy.noPosition} ${interpretation.zero}`;
+    if (fq === 42) return interpretation.deepFlow;
+
+    const zeroFlows = namesWith(0);
+    const highest = Math.max(...averages);
+    const lowest = Math.min(...averages);
+    let place;
+    if (zeroFlows.length === 2) {
+      place = interpretation.corner(namesWith(highest)[0]);
+    } else if (zeroFlows.length === 1) {
+      const edgesOppositeFlow = ['Operational', 'Productive', 'Motivated'];
+      const opposite = averages.indexOf(0);
+      place = `${interpretation.edge(edgesOppositeFlow[opposite], zeroFlows[0])} ${interpretation.edgeMeaning[opposite]}`;
+    } else if (highest === lowest) {
+      place = interpretation.balanced;
+    } else {
+      place = interpretation.uneven(list.format(namesWith(highest)), list.format(namesWith(lowest)));
+    }
+    const parts = [place, interpretation.size(number.format(fq))];
+    if (count < 27) parts.push(copy.partial);
+    return parts.join(' ');
+  }
 
   function showResult(scan, isExample) {
     const { averages, count, fq, position, radius } = scan;
@@ -277,6 +348,7 @@
       dot.setAttribute('cy', position.y);
       dot.setAttribute('r', radius);
     }
+    explanation.textContent = describeDot(scan);
     coverage.textContent = copy.coverage(count);
     note.textContent = fq === null ? copy.missing : !position ? copy.noPosition : count < 27 ? copy.partial : '';
   }

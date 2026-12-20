@@ -496,6 +496,26 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 .fq-demo-result p.fq-demo-coverage,
 .fq-demo-result p.fq-demo-result-note { margin: 4px 0 0; font-size: .82rem; line-height: 1.25; }
 .fq-demo-result-note:empty { display: none; }
+.fq-demo-explain {
+  min-height: 32px;
+  margin-top: 6px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: .88rem;
+}
+.fq-demo-explanation {
+  width: min(520px, calc(100% - 32px));
+  padding: clamp(18px, 4vw, 28px);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+.fq-demo-explanation::backdrop { background: rgb(35 39 43 / 45%); }
+.fq-demo-explanation p { margin: 12px 0 16px; }
+.fq-demo-explanation .button { border: 0; }
+
 @media (min-width: 1000px) {
   .fq-demo { max-width: none; }
   .fq-demo-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); }
