@@ -283,29 +283,44 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 .flow-edge-examples {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 4vw, 48px);
   margin-top: 24px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--yellow);
+  background: #fff;
 }
-.flow-edge-example { margin: 0; text-align: center; }
-.flow-edge-example svg { display: block; width: min(100%, 132px); height: auto; margin: 0 auto 10px; }
-.flow-edge-name { display: block; margin-bottom: 4px; }
-.flow-edge-example figcaption p {
-  max-width: 32ch;
+.flow-edge-example { margin: 0; min-width: 0; text-align: center; }
+.flow-edge-example + .flow-edge-example { border-inline-start: 1px solid var(--line); }
+.flow-edge-example figcaption {
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--yellow) 18%, white);
+  color: var(--ink);
+  font-weight: 650;
+}
+.flow-edge-example svg { display: block; width: min(100%, 132px); height: auto; margin: 16px auto 10px; }
+.flow-edge-example p {
+  max-width: 36ch;
   margin: 0 auto;
+  padding: 0 16px 18px;
   color: var(--muted);
   font-size: .9rem;
   line-height: 1.4;
 }
+.flow-edge-example p strong { display: block; margin-bottom: 3px; color: var(--ink); }
 @media (max-width: 760px) {
-  .flow-edge-examples { grid-template-columns: 1fr; gap: 20px; }
+  .flow-edge-examples { grid-template-columns: 1fr; }
   .flow-edge-example {
     display: grid;
-    grid-template-columns: 84px minmax(0, 1fr);
-    gap: 16px;
+    grid-template-columns: 108px minmax(0, 1fr);
     align-items: center;
     text-align: start;
   }
-  .flow-edge-example svg, .flow-edge-example figcaption p { margin: 0; }
+  .flow-edge-example + .flow-edge-example {
+    border-inline-start: 0;
+    border-top: 1px solid var(--line);
+  }
+  .flow-edge-example figcaption { grid-column: 1 / -1; }
+  .flow-edge-example svg { width: 84px; margin: 12px auto; }
+  .flow-edge-example p { margin: 0; padding: 12px 12px 12px 0; }
 }
 .flow-illustrated { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; gap: clamp(24px, 4vw, 52px); }
 .detail-hero-inner.flow-illustrated { align-items: center; }
