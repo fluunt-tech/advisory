@@ -10,8 +10,10 @@
     unknown: 'Kann ich nicht beurteilen',
     example: 'Beispiel laden',
     heading: 'Dein Flow Pattern',
+    startHeading: 'Startansicht',
     exampleHeading: 'Beispiel für ein Flow Pattern',
     coverage: (count) => `${count} von 27 Feldern bewertet`,
+    prefilled: (count) => count === 1 ? '1 Feld mit 2 vorbelegt' : `${count} Felder mit 2 vorbelegt`,
     partial: 'Die Auswertung beruht auf einer unvollständigen Einschätzung.',
     missing: 'Für den FQ braucht jeder Flow mindestens eine Bewertung.',
     noPosition: 'Alle drei Flows liegen bei null. Eine relative Punktlage lässt sich daraus nicht bestimmen.',
@@ -23,8 +25,10 @@
     unknown: 'Unable to assess',
     example: 'Load sample answers',
     heading: 'Your Flow Pattern',
+    startHeading: 'Starting view',
     exampleHeading: 'Sample Flow Pattern',
     coverage: (count) => `${count} of 27 fields rated`,
+    prefilled: (count) => count === 1 ? '1 field preset to 2' : `${count} fields preset to 2`,
     partial: 'This result is based on a partial assessment.',
     missing: 'The FQ needs at least one rating in each flow.',
     noPosition: 'All three flows are zero, so there is no relative position to plot.',
@@ -202,7 +206,7 @@
 
       function updateRating(state, refresh = true) {
         slider.dataset.state = state;
-        const text = state === 'rated' ? copy.choices[Number(slider.value)] : copy.unknown;
+        const text = state === 'unknown' ? copy.unknown : copy.choices[Number(slider.value)];
         slider.setAttribute('aria-valuetext', text);
         unknown.setAttribute('aria-pressed', String(state === 'unknown'));
         rating.textContent = text;
@@ -272,7 +276,7 @@
       });
       gestureTarget.addEventListener('lostpointercapture', () => { gesture = null; });
 
-      updateRating('rated', false);
+      updateRating('default', false);
       field.append(label, track, marks, rating, unknown);
       fieldset.append(field);
       return {
@@ -475,14 +479,16 @@
     nextStep.textContent = parts.join(' ');
     assessmentNote.textContent = [
       isExample ? assessment.sample : '',
+      scan.defaults ? copy.prefilled(scan.defaults) + '.' : '',
       scan.count < 27 ? copy.partial : '',
       assessment.caution,
     ].filter(Boolean).join(' ');
   }
 
   function showResult(scan, isExample, ratedFields) {
-    const { averages, count, fq, position, radius } = scan;
-    resultTitle.textContent = isExample ? copy.exampleHeading : copy.heading;
+    const { averages, count, defaults, fq, position, radius } = scan;
+    const starting = defaults === 27;
+    resultTitle.textContent = starting ? copy.startHeading : isExample ? copy.exampleHeading : copy.heading;
     flowValues.forEach((value, index) => {
       value.textContent = averages[index] === null ? '–' : `${number.format(averages[index])} / 4`;
     });
@@ -497,24 +503,29 @@
       dot.setAttribute('r', radius);
     }
     renderAssessment(scan, ratedFields, isExample);
-    coverage.textContent = copy.coverage(count);
+    coverage.textContent = [
+      starting ? '' : copy.coverage(count - defaults),
+      defaults ? copy.prefilled(defaults) : '',
+    ].filter(Boolean).join(' · ');
     note.textContent = fq === null ? copy.missing : !position ? copy.noPosition : count < 27 ? copy.partial : '';
   }
 
   function renderRatings(isExample = false) {
     const groups = [[], [], []];
     const ratedFields = [];
+    let defaults = 0;
     inputs.forEach((sliders, index) => {
       const flow = Math.floor(index / 3);
       const [lever, german, english] = levers[index];
       sliders.forEach(({ slider }, dimension) => {
-        if (slider.dataset.state !== 'rated') return;
+        if (slider.dataset.state === 'unknown') return;
+        if (slider.dataset.state === 'default') defaults++;
         const value = Number(slider.value);
         groups[flow].push(value);
         ratedFields.push({ flow, dimension, lever, value, statement: (isGerman ? german : english)[dimension] });
       });
     });
-    showResult(scoreScan(groups), isExample, ratedFields);
+    showResult({ ...scoreScan(groups), defaults }, isExample, ratedFields);
   }
 
   example.addEventListener('click', () => {
