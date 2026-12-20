@@ -139,8 +139,8 @@
       ['I compare what happened with what I expected my work to achieve.', 'We test improvements that come out of reflecting together.', 'Lessons from one team inform the practices of other teams involved.']],
   ];
 
-  const flowKeys = ['value', 'energy', 'work'];
-  const flows = flowKeys.map((key) => 'Flow of ' + key[0].toUpperCase() + key.slice(1));
+  const flowLabels = ['Value', 'Energy', 'Work'];
+  const flows = flowLabels.map((label) => `Flow of ${label}`);
   const edgesOppositeFlow = ['Operational', 'Productive', 'Motivated'];
   // Coordinates from the original 1024 × 1024 triangle artwork, in flow order.
   const vertices = [
@@ -162,7 +162,7 @@
     const flowIndex = Math.floor(index / 3);
     const flow = flows[flowIndex];
     const fieldset = document.createElement('fieldset');
-    fieldset.dataset.flow = flowKeys[flowIndex];
+    fieldset.dataset.flow = flowLabels[flowIndex].toLowerCase();
     const legend = document.createElement('legend');
     legend.textContent = `${flow} · ${lever}`;
     fieldset.append(legend);
@@ -326,7 +326,7 @@
         <circle class="fq-demo-dot" r="0" fill="#000" visibility="hidden"/>
       </svg>
       <div class="fq-demo-values">
-        <dl>${flows.map((flow) => `<div><dt>${flow}</dt><dd></dd></div>`).join('')}</dl>
+        <dl>${flowLabels.map((label) => `<div><dt>${label}</dt><dd></dd></div>`).join('')}</dl>
         <div class="fq-demo-score"><strong></strong><span>42 = Deep Flow</span></div>
       </div>
       </div>
@@ -427,9 +427,9 @@
     });
     explanation.textContent = describePattern(scan);
     const display = (score) => score === null ? '–' : number.format(score);
-    matrixBody.innerHTML = flows.map((flow, index) => `
+    matrixBody.innerHTML = flowLabels.map((label, index) => `
       <tr>
-        <th scope="row">${flow}</th>
+        <th scope="row">${label}</th>
         ${groups.map((group) => `<td>${display(group.scores[index])}</td>`).join('')}
         <td>${display(scan.averages[index])}</td>
       </tr>
