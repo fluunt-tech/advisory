@@ -57,9 +57,10 @@
     dimensionScore: (score, count) => `${score} von 4 (${count} von 9 Feldern bewertet)`,
     weakestHere: (names) => `Die niedrigsten Werte in dieser Dimension entfallen auf ${names}.`,
     balanceAcross: 'Die Flüsse sind in dieser Dimension gleich bewertet.',
-    sameRatings: 'Die bewerteten Felder unterscheiden sich bisher nicht. Es zeichnet sich kein einzelner vorrangiger Ansatzpunkt ab.',
-    field: (flow, lever, dimension, score) => `Ein möglicher Startpunkt ist ${flow} · ${lever} · ${dimension} (${score} von 4).`,
-    dimensionGap: (flow, dimension, score, other, otherScore) => `Bei ${flow} liegt ${dimension} mit ${score} von 4 unter ${other} mit ${otherScore} von 4. Das ist ein Hinweis darauf, in welcher Dimension die Schwierigkeit sichtbar wird.`,
+    sameRatings: 'Alle bewerteten Matrixfelder liegen gleichauf. Aus der Matrix ergibt sich keine Rangfolge.',
+    tiedCells: 'Mehrere Matrixfelder teilen sich den niedrigsten Wert.',
+    lowestCell: (flow, dimension, score) => `Der erste Ansatzpunkt ist ${flow} × ${dimension} mit ${score} von 4.`,
+    field: (lever, score) => `Hier lohnt sich ein Blick auf ${lever} (${score} von 4).`,
     discuss: (statement) => `Besprecht anhand einer konkreten Situation, warum diese Aussage wenig Zustimmung bekommt. „${statement}“`,
     noRatedFields: 'Sobald Felder bewertet sind, kann die FQ Lens zeigen, wo sich ein genauerer Blick lohnt.',
     caution: 'Die Bewertungen zeigen, wo sich Unterschiede bemerkbar machen. Ob dort auch die Ursache liegt, lässt sich im Gespräch prüfen.',
@@ -90,9 +91,10 @@
     dimensionScore: (score, count) => `${score} out of 4 (${count} of 9 fields rated)`,
     weakestHere: (names) => `The lowest ratings here are for ${names}.`,
     balanceAcross: 'The flows have equal ratings in this dimension.',
-    sameRatings: 'The rated fields have the same score so far. No single field stands out as the next place to look.',
-    field: (flow, lever, dimension, score) => `One place to start is ${flow} · ${lever} · ${dimension} (${score} out of 4).`,
-    dimensionGap: (flow, dimension, score, other, otherScore) => `For ${flow}, ${dimension} scores ${score} out of 4 compared with ${other} at ${otherScore}. That helps locate where the difficulty is showing up.`,
+    sameRatings: 'All rated matrix cells are tied. The matrix gives no priority order.',
+    tiedCells: 'Several matrix cells share the lowest score.',
+    lowestCell: (flow, dimension, score) => `Start with ${flow} × ${dimension} at ${score} out of 4.`,
+    field: (lever, score) => `Within this cell, look at ${lever} (${score} out of 4).`,
     discuss: (statement) => `Use a concrete situation to explore why this statement received a low rating. “${statement}”`,
     noRatedFields: 'Once fields are rated, the FQ Lens can help identify where to look more closely.',
     caution: 'The ratings show where differences appear. A conversation can help establish what is causing them.',
@@ -434,29 +436,24 @@
       return item;
     }));
 
-    const ratedFlows = scan.averages.filter((value) => value !== null);
-    const weakestFlow = Math.min(...ratedFlows);
-    const focusFields = ratedFields.filter(({ flow }) => scan.averages[flow] === weakestFlow);
-    const focus = focusFields.reduce((lowest, field) => {
-      if (!lowest || field.value < lowest.value) return field;
-      if (field.value === lowest.value && groups[field.dimension].scores[field.flow] < groups[lowest.dimension].scores[lowest.flow]) return field;
-      return lowest;
-    }, null);
+    const cellScores = groups.flatMap(({ scores }) => scores).filter((score) => score !== null);
+    const lowestCellScore = Math.min(...cellScores);
+    const focusFields = ratedFields.filter(({ flow, dimension }) => groups[dimension].scores[flow] === lowestCellScore);
+    const focus = focusFields.reduce((lowest, field) => (
+      !lowest || field.value < lowest.value ? field : lowest
+    ), null);
     const parts = [];
     if (!focus) {
       parts.push(assessment.noRatedFields);
-    } else if (ratedFields.every((field) => field.value === focus.value)) {
+    } else if (cellScores.length > 1 && cellScores.every((score) => score === lowestCellScore)) {
       parts.push(assessment.sameRatings);
     } else {
       const { flow, dimension, lever, value } = focus;
-      const candidates = groups.filter((group) => group.scores[flow] !== null);
-      const strongest = candidates.reduce((best, group) => group.scores[flow] > best.scores[flow] ? group : best);
-      const focusScore = groups[dimension].scores[flow];
-      const bestScore = strongest.scores[flow];
-      if (number.format(focusScore) !== number.format(bestScore)) {
-        parts.push(assessment.dimensionGap(flows[flow], copy.dimensions[dimension], number.format(focusScore), strongest.name, number.format(bestScore)));
+      if (cellScores.filter((score) => score === lowestCellScore).length > 1) {
+        parts.push(assessment.tiedCells);
       }
-      parts.push(assessment.field(flows[flow], lever, copy.dimensions[dimension], number.format(value)));
+      parts.push(assessment.lowestCell(flows[flow], copy.dimensions[dimension], number.format(lowestCellScore)));
+      parts.push(assessment.field(lever, number.format(value)));
       parts.push(assessment.discuss(focus.statement));
     }
     nextStep.textContent = parts.join(' ');
