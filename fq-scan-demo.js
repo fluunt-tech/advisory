@@ -43,7 +43,9 @@
     investigate: 'Ansatzpunkt für die FQ Lens',
     incomplete: (names) => `Für ${names} fehlen Bewertungen. Ein Gesamtbild ist noch nicht möglich.`,
     deepFlow: 'Value, Energy und Work sind durchgängig stark bewertet. In dieser Einschätzung entspricht das Deep Flow mit FQ 42.',
-    balanced: 'Value, Energy und Work sind gleich bewertet.',
+    balanced: 'Value, Energy und Work sind insgesamt ausgewogen.',
+    slightLean: (name, weaker, others) => `Tendiert leicht zu ${name}. ${weaker} liegt knapp unter ${others}.`,
+    lean: (name, weaker, others) => `Tendiert zu ${name}. ${weaker} ist schwächer bewertet als ${others}.`,
     corner: (name) => `Nur ${name} ist ausgeprägt. Die beiden anderen Flüsse liegen bei null.`,
     edge: (name, missing) => `Das Ergebnis zeigt das Muster ${name}. ${missing} liegt bei null.`,
     uneven: (strongest, weakest) => `Die höchsten Bewertungen entfallen auf ${strongest}, die niedrigsten auf ${weakest}. Das zeigt, welcher Fluss im Verhältnis zu den anderen zurückbleibt.`,
@@ -77,7 +79,9 @@
     investigate: 'Where to look with the FQ Lens',
     incomplete: (names) => `Ratings are missing for ${names}, so there is no overall assessment yet.`,
     deepFlow: 'Value, Energy and Work are all rated highly. In this assessment, that represents Deep Flow at FQ 42.',
-    balanced: 'Value, Energy and Work are rated equally.',
+    balanced: 'Value, Energy and Work are broadly balanced.',
+    slightLean: (name, weaker, others) => `Leans slightly toward ${name}. ${weaker} is rated slightly lower than ${others}.`,
+    lean: (name, weaker, others) => `Leans toward ${name}. ${weaker} is rated lower than ${others}.`,
     corner: (name) => `Only ${name} is present. The other two flows score zero.`,
     edge: (name, missing) => `The result shows the ${name} pattern, with ${missing} at zero.`,
     uneven: (strongest, weakest) => `The highest ratings are for ${strongest}, and the lowest are for ${weakest}. This shows which flow is falling behind relative to the others.`,
@@ -132,6 +136,7 @@
   ];
 
   const flows = ['Value', 'Energy', 'Work'];
+  const edgesOppositeFlow = ['Operational', 'Productive', 'Motivated'];
   // Coordinates from the original 1024 × 1024 triangle artwork, in flow order.
   const vertices = [
     { x: 510.5, y: 302.5 },
@@ -384,13 +389,23 @@
     if (zeroFlows.length === 2) {
       pattern = assessment.corner(namesWith(highest)[0]);
     } else if (zeroFlows.length === 1) {
-      const edgesOppositeFlow = ['Operational', 'Productive', 'Motivated'];
       const opposite = averages.indexOf(0);
       pattern = `${assessment.edge(edgesOppositeFlow[opposite], zeroFlows[0])} ${assessment.edgeMeaning[opposite]}`;
-    } else if (highest === lowest) {
-      pattern = assessment.balanced;
     } else {
-      pattern = assessment.uneven(list.format(namesWith(highest)), list.format(namesWith(lowest)));
+      // The triangle uses relative flow weights. Use their spread to describe the lean.
+      const total = averages.reduce((sum, value) => sum + value, 0);
+      const spread = (highest - lowest) / total;
+      const weakest = namesWith(lowest);
+      if (spread <= 0.05) {
+        pattern = assessment.balanced;
+      } else if (weakest.length === 1) {
+        const opposite = averages.indexOf(lowest);
+        const others = flows.filter((_, index) => index !== opposite);
+        const describeLean = spread <= 0.15 ? assessment.slightLean : assessment.lean;
+        pattern = describeLean(edgesOppositeFlow[opposite], weakest[0], list.format(others));
+      } else {
+        pattern = assessment.uneven(list.format(namesWith(highest)), list.format(weakest));
+      }
     }
     return `${pattern} ${assessment.score(number.format(fq))}`;
   }
