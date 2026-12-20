@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Enterprise Flow Triangle with Flow of Value, Flow of Work and Flow of Energy">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="96x96" href="../../assets/favicon-fluunt.png">
-  <link rel="stylesheet" href="../../styles.css?v=action-arrows&amp;network=4&amp;faq-lines=5&amp;footer=1&amp;mobile-menu=3&amp;bottom-links=2&amp;whitepaper=1&amp;fq-scan=17&amp;flow-images=5">
+  <link rel="stylesheet" href="../../styles.css?v=action-arrows&amp;network=4&amp;faq-lines=5&amp;footer=1&amp;mobile-menu=3&amp;bottom-links=2&amp;whitepaper=1&amp;fq-scan=17&amp;flow-images=6">
   <script src="../../navigation.js?v=2" defer></script>
   <script defer src="/email-contact.js"></script>
   <script defer src="/fq-scan-demo.js?v=20"></script>
@@ -68,58 +68,71 @@
     </section>
     <div class="flow-explainer">
       <section id="flow-quotient" aria-labelledby="flow-triangle">
-        <div class="wrap flow-illustrated">
-          <div>
-            <h2 id="flow-triangle">Enterprise Flow Triangle™ – How the Three Flows Interact</h2>
-            <p>The Enterprise Flow Triangle brings together three questions:</p>
-            <ul>
-              <li><strong>Flow of Value:</strong> What benefit does the product deliver to its customers?</li>
-              <li><strong>Flow of Work:</strong> How well do contributions, decisions and dependencies fit together across teams?</li>
-              <li><strong>Flow of Energy:</strong> How much strain are people under, and what support do they have?</li>
-            </ul>
-            <p>The dot’s <strong>position</strong> shows the balance of the three flows. At the center, they are evenly balanced. Its <strong>size</strong> represents the Flow Quotient (FQ), which shows how strong the three flows are overall.</p>
-            <p>The maximum score of <strong>FQ 42</strong> is possible only at the center and represents <strong>Deep Flow</strong>. The number is a reference to <em>The Hitchhiker’s Guide to the Galaxy</em>. Try the <a href="#fq-scan-demo">demo FQ Scan</a> to see how ratings change the dot’s position and size.</p>
-            <p>The diagrams show extreme cases, with the dot directly on an edge. In each case, the flow at the opposite corner is absent. A dot near an edge shows a tendency.</p>
-            <ul>
-              <li><strong>Motivated edge.</strong> The customer benefit is clear, and people are ready to get started. Pending decisions or dependencies stall delivery. The Flow of Work is missing. That’s motivation at a standstill.</li>
-              <li><strong>Productive edge.</strong> Delivery moves forward and creates customer value. People are exhausted and keep delivering at their own expense. The Flow of Energy is missing. That’s a ruthless factory.</li>
-              <li><strong>Operational edge.</strong> Teams work well together and can sustain the pace. What they deliver brings customers no clear benefit. The Flow of Value is missing. That’s busywork.</li>
-            </ul>
-          </div>
-          <div class="flow-edge-examples">
-            <figure class="flow-edge-example">
-              <svg viewBox="280 269 462 420" role="img" aria-label="Dot on the Motivated edge">
-                <defs>
-                  <mask id="flow-edge-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
-                    <rect width="1024" height="1024" fill="white"/>
-                    <rect x="474" y="488" width="76" height="77" fill="black"/>
-                    <rect x="433" y="568" width="155" height="30" fill="black"/>
-                  </mask>
-                  <g id="flow-edge-artwork">
-                    <image href="/assets/flow-triangle-transparent.png" width="1024" height="1024" mask="url(#flow-edge-mask)"/>
-                    <circle cx="510.67" cy="528.17" r="32" fill="none" stroke="#000" stroke-width="2.5" stroke-dasharray="1 4" stroke-linecap="round"/>
-                  </g>
-                </defs>
-                <use href="#flow-edge-artwork"/>
-                <circle cx="412.75" cy="471.75" r="18.5" fill="#000"/>
-              </svg>
-              <figcaption>Motivation at a standstill</figcaption>
-            </figure>
-            <figure class="flow-edge-example">
-              <svg viewBox="280 269 462 420" role="img" aria-label="Dot on the Productive edge">
-                <use href="#flow-edge-artwork"/>
-                <circle cx="608.5" cy="471.75" r="18.5" fill="#000"/>
-              </svg>
-              <figcaption>Ruthless factory</figcaption>
-            </figure>
-            <figure class="flow-edge-example">
-              <svg viewBox="280 269 462 420" role="img" aria-label="Dot on the Operational edge">
-                <use href="#flow-edge-artwork"/>
-                <circle cx="510.75" cy="641" r="18.5" fill="#000"/>
-              </svg>
-              <figcaption>Busywork</figcaption>
-            </figure>
-          </div>
+        <div class="wrap">
+          <h2 id="flow-triangle">Enterprise Flow Triangle™ – How the Three Flows Interact</h2>
+          <p>The Enterprise Flow Triangle brings together three questions:</p>
+          <ul>
+            <li><strong>Flow of Value:</strong> What benefit does the product deliver to its customers?</li>
+            <li><strong>Flow of Work:</strong> How well do contributions, decisions and dependencies fit together across teams?</li>
+            <li><strong>Flow of Energy:</strong> How much strain are people under, and what support do they have?</li>
+          </ul>
+          <p>The dot’s <strong>position</strong> shows the balance of the three flows. At the center, they are evenly balanced. Its <strong>size</strong> represents the Flow Quotient (FQ), which shows how strong the three flows are overall.</p>
+          <p>The maximum score of <strong>FQ 42</strong> is possible only at the center and represents <strong>Deep Flow</strong>. The number is a reference to <em>The Hitchhiker’s Guide to the Galaxy</em>. Try the <a href="#fq-scan-demo">demo FQ Scan</a> to see how ratings change the dot’s position and size.</p>
+          <p>The diagrams show extreme cases, with the dot directly on an edge. In each case, the flow at the opposite corner is absent. A dot near an edge shows a tendency.</p>
+          <table class="flow-edge-table">
+            <thead>
+              <tr><th scope="col">Extreme case</th><th scope="col">Impact</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  <figure class="flow-edge-example">
+                    <svg viewBox="280 269 462 420" role="img" aria-label="Dot on the Motivated edge">
+                      <defs>
+                        <mask id="flow-edge-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+                          <rect width="1024" height="1024" fill="white"/>
+                          <rect x="474" y="488" width="76" height="77" fill="black"/>
+                          <rect x="433" y="568" width="155" height="30" fill="black"/>
+                        </mask>
+                        <g id="flow-edge-artwork">
+                          <image href="/assets/flow-triangle-transparent.png" width="1024" height="1024" mask="url(#flow-edge-mask)"/>
+                          <circle cx="510.67" cy="528.17" r="32" fill="none" stroke="#000" stroke-width="2.5" stroke-dasharray="1 4" stroke-linecap="round"/>
+                        </g>
+                      </defs>
+                      <use href="#flow-edge-artwork"/>
+                      <circle cx="412.75" cy="471.75" r="18.5" fill="#000"/>
+                    </svg>
+                    <figcaption>Motivation at a standstill</figcaption>
+                  </figure>
+                </th>
+                <td><strong>Flow of Work is missing.</strong><br>The customer benefit is clear, and delivery stalls.</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <figure class="flow-edge-example">
+                    <svg viewBox="280 269 462 420" role="img" aria-label="Dot on the Productive edge">
+                      <use href="#flow-edge-artwork"/>
+                      <circle cx="608.5" cy="471.75" r="18.5" fill="#000"/>
+                    </svg>
+                    <figcaption>Ruthless factory</figcaption>
+                  </figure>
+                </th>
+                <td><strong>Flow of Energy is missing.</strong><br>Teams deliver customer value at the cost of exhausting themselves.</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <figure class="flow-edge-example">
+                    <svg viewBox="280 269 462 420" role="img" aria-label="Dot on the Operational edge">
+                      <use href="#flow-edge-artwork"/>
+                      <circle cx="510.75" cy="641" r="18.5" fill="#000"/>
+                    </svg>
+                    <figcaption>Busywork</figcaption>
+                  </figure>
+                </th>
+                <td><strong>Flow of Value is missing.</strong><br>Teams work well together, with no clear benefit for customers.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
       <section aria-labelledby="flow-navigator">
