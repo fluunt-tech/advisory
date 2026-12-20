@@ -305,10 +305,7 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   object-fit: cover;
   object-position: center 40%;
 }
-.flow-illustration .flow-navigator-image {
-  aspect-ratio: 350 / 276;
-  object-position: center 67.5%;
-}
+.flow-navigator-image { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) {
   .flow-illustrated { grid-template-columns: 1fr; }
   .flow-illustration { max-width: 480px; }

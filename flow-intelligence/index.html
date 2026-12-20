@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Enterprise Flow Triangle mit Flow of Value, Flow of Work und Flow of Energy">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-fluunt.png">
-  <link rel="stylesheet" href="../styles.css?v=action-arrows&amp;network=4&amp;faq-lines=5&amp;footer=1&amp;mobile-menu=3&amp;bottom-links=2&amp;whitepaper=1&amp;fq-scan=17&amp;flow-images=4">
+  <link rel="stylesheet" href="../styles.css?v=action-arrows&amp;network=4&amp;faq-lines=5&amp;footer=1&amp;mobile-menu=3&amp;bottom-links=2&amp;whitepaper=1&amp;fq-scan=17&amp;flow-images=5">
   <script src="../navigation.js?v=2" defer></script>
   <script defer src="/email-contact.js"></script>
   <script defer src="/fq-scan-demo.js?v=19"></script>
@@ -130,8 +130,22 @@
             <p>Die Matrix hält das Gesamtbild im Blick. Wenn mehrere Ursachen infrage kommen, können Teams und Führungskräfte relevante Felder vergleichen und entscheiden, wo sie eine Veränderung erproben.</p>
           </div>
           <div class="flow-illustration">
-            <img class="flow-navigator-image" src="../assets/flow-navigator-transparent.png" width="1024" height="1024" alt="FQ Navigator mit den drei Dimensionen Einzelperson, Team und Organisation." loading="lazy" decoding="async">
-            <p>In der Originalgrafik stehen Create Impact, Ignite Brilliance und Elevate Systems für Flow of Value, Flow of Energy und Flow of Work.</p>
+            <svg class="flow-navigator-image" viewBox="0 146 1024 808" role="img" aria-label="FQ Navigator mit Flow of Value, Flow of Energy und Flow of Work sowie den Dimensionen Einzelperson, Team und Organisation.">
+              <defs>
+                <mask id="flow-navigator-label-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+                  <rect width="1024" height="1024" fill="white"/>
+                  <rect x="81" y="409" width="110" height="62" fill="black"/>
+                  <rect x="62" y="603" width="147" height="63" fill="black"/>
+                  <rect x="72" y="799" width="126" height="63" fill="black"/>
+                </mask>
+              </defs>
+              <image href="/assets/flow-navigator-transparent.png" width="1024" height="1024" mask="url(#flow-navigator-label-mask)"/>
+              <g fill="#111" font-family="Arial, sans-serif" font-size="26" text-anchor="middle" aria-hidden="true">
+                <text x="134" y="434">FLOW OF<tspan x="134" dy="32">VALUE</tspan></text>
+                <text x="134" y="630">FLOW OF<tspan x="134" dy="32">ENERGY</tspan></text>
+                <text x="134" y="826">FLOW OF<tspan x="134" dy="32">WORK</tspan></text>
+              </g>
+            </svg>
           </div>
         </div>
       </section>
