@@ -285,14 +285,13 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-top: 24px;
   border: 1px solid var(--line);
-  border-top: 3px solid var(--yellow);
   background: #fff;
 }
 .flow-edge-example { margin: 0; min-width: 0; text-align: center; }
 .flow-edge-example + .flow-edge-example { border-inline-start: 1px solid var(--line); }
 .flow-edge-example figcaption {
   padding: 10px 12px;
-  background: color-mix(in srgb, var(--yellow) 18%, white);
+  background: var(--surface);
   color: var(--ink);
   font-weight: 650;
 }
