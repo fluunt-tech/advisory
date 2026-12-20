@@ -316,7 +316,7 @@
             <rect class="fq-demo-label-mask" x="433" y="568" width="155" height="30" fill="black"/>
           </mask>
         </defs>
-        <image class="fq-demo-artwork" href="/assets/flow-triangle.webp" width="1024" height="1024" mask="url(#fq-demo-artwork-mask)"/>
+        <image class="fq-demo-artwork" href="/assets/flow-triangle-transparent.png" width="1024" height="1024" mask="url(#fq-demo-artwork-mask)"/>
         <circle class="fq-demo-reference" cx="${center.x}" cy="${center.y}" r="${maxRadius}" fill="none" stroke="#000" stroke-width="2.5" stroke-dasharray="1 4" stroke-linecap="round"/>
         <circle class="fq-demo-dot" r="0" fill="#000" visibility="hidden"/>
       </svg>

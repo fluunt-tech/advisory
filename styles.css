@@ -296,7 +296,6 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   aspect-ratio: 350 / 184;
   object-fit: cover;
   object-position: center 40%;
-  filter: url("assets/flow-transparent.svg#transparent-background");
 }
 .flow-illustration .flow-navigator-image {
   aspect-ratio: 350 / 276;
@@ -462,7 +461,6 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 }
 .fq-demo-result h3 { font-size: clamp(17px, 2vw, 23px); }
 .fq-demo-triangle { display: block; width: 100%; }
-.flow-edge-artwork, .fq-demo-artwork { filter: url("assets/flow-transparent.svg#transparent-background"); }
 .fq-demo-values {
   display: grid;
   grid-template-columns: 1fr 1fr;
