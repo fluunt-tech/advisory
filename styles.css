@@ -280,11 +280,19 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 .flow-explainer .flow-whitepaper h2 { font-size: clamp(27px, 3.4vw, 40px); }
 .flow-whitepaper p:last-child { color: var(--muted); line-height: 1.6; }
 .flow-whitepaper .button { max-width: 100%; }
-.flow-edge-example { align-self: center; margin: 0; min-width: 0; }
-.flow-edge-example svg { display: block; width: min(100%, 340px); height: auto; margin: 0 auto 10px; }
+.flow-edge-examples {
+  display: grid;
+  align-self: center;
+  justify-items: center;
+  gap: 18px;
+}
+.flow-edge-example { margin: 0; min-width: 0; }
+.flow-edge-example svg { display: block; width: min(100%, 176px); height: auto; margin: 0 auto 5px; }
 .flow-edge-example figcaption { text-align: center; font-size: .9rem; color: var(--muted); }
 @media (max-width: 760px) {
-  .flow-edge-example svg { width: min(100%, 265px); }
+  .flow-edge-examples { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .flow-edge-example svg { width: min(100%, 29vw, 150px); }
+  .flow-edge-example figcaption { font-size: .8rem; }
 }
 .flow-illustrated { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; gap: clamp(24px, 4vw, 52px); }
 .detail-hero-inner.flow-illustrated { align-items: center; }
