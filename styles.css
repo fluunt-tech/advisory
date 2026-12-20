@@ -520,6 +520,24 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 .fq-demo-explanation .fq-demo-dimensions { padding-inline-start: 1.15em; }
 .fq-demo-explanation .fq-demo-assessment-note { color: var(--muted); font-size: .9rem; }
 
+.fq-demo-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: clamp(.72rem, 2.8vw, .95rem);
+  font-variant-numeric: tabular-nums;
+}
+.fq-demo-matrix caption { text-align: start; font-size: 1rem; font-weight: 600; margin-bottom: 5px; }
+.fq-demo-matrix th, .fq-demo-matrix td {
+  border: 1px solid var(--line);
+  padding: 6px clamp(2px, 1vw, 8px);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.fq-demo-matrix tr > :first-child { width: 17%; text-align: start; }
+.fq-demo-matrix tr > :last-child { width: 12%; }
+.fq-demo-matrix tbody td:last-child, .fq-demo-matrix tfoot { font-weight: 600; }
+.fq-demo-explanation #fq-demo-matrix-note { margin: 4px 0 0; font-size: .82rem; color: var(--muted); }
 .fq-demo-explanation .button { border: 0; }
 
 @media (min-width: 1000px) {

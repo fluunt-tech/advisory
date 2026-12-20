@@ -34,7 +34,12 @@
   const assessment = isGerman ? {
     title: 'Ergebnis einschätzen',
     close: 'Schließen',
-    dimensions: 'Einzelperson, Team und Organisation',
+    dimensions: 'Einordnung nach Dimension',
+    matrix: 'Flüsse und Dimensionen (0–4)',
+    flow: 'Fluss',
+    flowAverage: 'Durchschnitt je Fluss',
+    dimensionAverage: 'Durchschnitt je Dimension',
+    unrated: '– = keine Bewertung',
     investigate: 'Ansatzpunkt für die FQ Lens',
     incomplete: (names) => `Für ${names} fehlen Bewertungen. Ein Gesamtbild ist noch nicht möglich.`,
     deepFlow: 'Value, Energy und Work sind durchgängig stark bewertet. In dieser Einschätzung entspricht das Deep Flow mit FQ 42.',
@@ -62,7 +67,12 @@
   } : {
     title: 'View assessment',
     close: 'Close',
-    dimensions: 'Individual, Team and Organization',
+    dimensions: 'Assessment by dimension',
+    matrix: 'Flows and dimensions (0–4)',
+    flow: 'Flow',
+    flowAverage: 'Average by flow',
+    dimensionAverage: 'Average by dimension',
+    unrated: '– = no rating',
     investigate: 'Where to look with the FQ Lens',
     incomplete: (names) => `Ratings are missing for ${names}, so there is no overall assessment yet.`,
     deepFlow: 'Value, Energy and Work are all rated highly. In this assessment, that represents Deep Flow at FQ 42.',
@@ -314,6 +324,24 @@
       <dialog class="fq-demo-explanation" aria-labelledby="fq-demo-explanation-title" aria-describedby="fq-demo-explanation-text">
         <h3 id="fq-demo-explanation-title">${assessment.title}</h3>
         <p id="fq-demo-explanation-text"></p>
+        <table class="fq-demo-matrix" aria-describedby="fq-demo-matrix-note">
+          <caption>${assessment.matrix}</caption>
+          <thead>
+            <tr>
+              <th scope="col">${assessment.flow}</th>
+              ${copy.dimensions.map((name) => `<th scope="col">${name}</th>`).join('')}
+              <th scope="col" aria-label="${assessment.flowAverage}">Ø</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" aria-label="${assessment.dimensionAverage}">Ø</th>
+              <td></td><td></td><td></td><td></td>
+            </tr>
+          </tfoot>
+        </table>
+        <p id="fq-demo-matrix-note">${assessment.unrated}</p>
         <h4>${assessment.dimensions}</h4>
         <ul class="fq-demo-dimensions"></ul>
         <h4>${assessment.investigate}</h4>
@@ -335,6 +363,8 @@
   const explanation = dialog.querySelector('p');
   result.querySelector('.fq-demo-explain').addEventListener('click', () => dialog.showModal());
 
+  const matrixBody = dialog.querySelector('.fq-demo-matrix tbody');
+  const matrixTotals = [...dialog.querySelectorAll('.fq-demo-matrix tfoot td')];
   const dimensionSummary = dialog.querySelector('.fq-demo-dimensions');
   const nextStep = dialog.querySelector('.fq-demo-next-step');
   const assessmentNote = dialog.querySelector('.fq-demo-assessment-note');
@@ -374,6 +404,17 @@
       return { name, fields, scores };
     });
     explanation.textContent = describePattern(scan);
+    const display = (score) => score === null ? '–' : number.format(score);
+    matrixBody.innerHTML = flows.map((flow, index) => `
+      <tr>
+        <th scope="row">${flow}</th>
+        ${groups.map((group) => `<td>${display(group.scores[index])}</td>`).join('')}
+        <td>${display(scan.averages[index])}</td>
+      </tr>
+    `).join('');
+    groups.forEach((group, index) => {
+      matrixTotals[index].textContent = display(mean(group.fields));
+    });
     dimensionSummary.replaceChildren(...groups.map(({ name, fields, scores }) => {
       const item = document.createElement('li');
       const heading = document.createElement('strong');
