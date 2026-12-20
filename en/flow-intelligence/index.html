@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="Enterprise Flow Triangle with Value, Work and Energy">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="96x96" href="../../assets/favicon-fluunt.png">
-  <link rel="stylesheet" href="../../styles.css?v=action-arrows&amp;network=4&amp;faq-lines=5&amp;footer=1&amp;flow-images=2&amp;mobile-menu=3&amp;bottom-links=2&amp;whitepaper=1&amp;fq-scan=17&amp;flow-edges=1">
+  <link rel="stylesheet" href="../../styles.css?v=action-arrows&amp;network=4&amp;faq-lines=5&amp;footer=1&amp;flow-images=2&amp;mobile-menu=3&amp;bottom-links=2&amp;whitepaper=1&amp;fq-scan=17&amp;flow-edges=2">
   <script src="../../navigation.js?v=2" defer></script>
   <script defer src="/email-contact.js"></script>
   <script defer src="/fq-scan-demo.js?v=16"></script>
@@ -79,8 +79,8 @@
         </div>
       </section>
       <section aria-labelledby="flow-triangle">
-        <div class="wrap">
-          <div class="flow-edge-intro">
+        <div class="wrap flow-illustrated">
+          <div>
             <h2 id="flow-triangle">The Enterprise Flow Triangle™</h2>
             <p>The Enterprise Flow Triangle brings together three questions:</p>
             <ul>
@@ -88,51 +88,30 @@
               <li><strong>Work:</strong> How well do contributions, decisions and dependencies fit together across teams?</li>
               <li><strong>Energy:</strong> How much strain are people under, and what support do they have?</li>
             </ul>
-            <p>The dot’s position shows the balance of the three flows. Its size represents the Flow Quotient (FQ). A dot exactly on an edge means the flow at the opposite corner is absent.</p>
+            <p>The dot’s position shows the balance of the three flows. Its size represents the Flow Quotient (FQ). The edges represent extreme cases. A dot exactly on an edge means the flow at the opposite corner is absent.</p>
+            <ul>
+              <li><strong>Productive only · Value + Work.</strong> Delivery creates customer value while people can be severely drained. Energy is missing.</li>
+              <li><strong>Motivated only · Value + Energy.</strong> The customer benefit is clear and people have energy. Pending decisions or dependencies stall delivery. Work is missing.</li>
+              <li><strong>Operational only · Energy + Work.</strong> Teams work well together and can sustain the pace. The work delivers no clear customer benefit. Value is missing.</li>
+            </ul>
           </div>
-          <div class="flow-edge-examples">
-            <figure class="flow-edge-example">
-              <svg viewBox="176 234 672 454" aria-hidden="true">
-                <defs>
-                  <mask id="flow-edge-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
-                    <rect width="1024" height="1024" fill="white"/>
-                    <rect x="474" y="488" width="76" height="77" fill="black"/>
-                    <rect x="433" y="568" width="155" height="30" fill="black"/>
-                  </mask>
-                  <g id="flow-edge-base">
-                    <image class="flow-edge-artwork" href="/assets/flow-triangle.webp" width="1024" height="1024" mask="url(#flow-edge-mask)"/>
-                    <circle cx="510.67" cy="528.17" r="32" fill="none" stroke="#000" stroke-width="2.5" stroke-dasharray="1 4" stroke-linecap="round"/>
-                  </g>
-                </defs>
-                <use href="#flow-edge-base"/>
-                <circle class="flow-edge-dot" cx="608.5" cy="471.75" r="18.5" fill="#000"/>
-              </svg>
-              <figcaption>
-                <h3>Productive · Value + Work</h3>
-                <p>Delivery creates customer value while people can be severely drained. Energy is missing.</p>
-              </figcaption>
-            </figure>
-            <figure class="flow-edge-example">
-              <svg viewBox="176 234 672 454" aria-hidden="true">
-                <use href="#flow-edge-base"/>
-                <circle class="flow-edge-dot" cx="412.75" cy="471.75" r="18.5" fill="#000"/>
-              </svg>
-              <figcaption>
-                <h3>Motivated · Value + Energy</h3>
-                <p>The customer benefit is clear and people have energy. Pending decisions or dependencies stall delivery. Work is missing.</p>
-              </figcaption>
-            </figure>
-            <figure class="flow-edge-example">
-              <svg viewBox="176 234 672 454" aria-hidden="true">
-                <use href="#flow-edge-base"/>
-                <circle class="flow-edge-dot" cx="510.75" cy="641" r="18.5" fill="#000"/>
-              </svg>
-              <figcaption>
-                <h3>Operational · Energy + Work</h3>
-                <p>Teams work well together and can sustain the pace. The work delivers no clear customer benefit. Value is missing.</p>
-              </figcaption>
-            </figure>
-          </div>
+          <figure class="flow-edge-example">
+            <svg viewBox="176 234 672 454" role="img" aria-labelledby="flow-edge-example-title" aria-describedby="flow-edge-example-desc">
+              <title id="flow-edge-example-title">Example of “Productive only”</title>
+              <desc id="flow-edge-example-desc">The dot lies on the Productive edge. Energy is zero.</desc>
+              <defs>
+                <mask id="flow-edge-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+                  <rect width="1024" height="1024" fill="white"/>
+                  <rect x="474" y="488" width="76" height="77" fill="black"/>
+                  <rect x="433" y="568" width="155" height="30" fill="black"/>
+                </mask>
+              </defs>
+              <image class="flow-edge-artwork" href="/assets/flow-triangle.webp" width="1024" height="1024" mask="url(#flow-edge-mask)"/>
+              <circle cx="510.67" cy="528.17" r="32" fill="none" stroke="#000" stroke-width="2.5" stroke-dasharray="1 4" stroke-linecap="round"/>
+              <circle class="flow-edge-dot" cx="608.5" cy="471.75" r="18.5" fill="#000"/>
+            </svg>
+            <figcaption>Example of “Productive only”</figcaption>
+          </figure>
         </div>
       </section>
       <section aria-labelledby="flow-lens">
