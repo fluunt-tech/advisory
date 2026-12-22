@@ -300,12 +300,23 @@
     if (averages.includes(null)) return { averages, count, fq: null, position: null };
 
     const total = averages.reduce((sum, average) => sum + average, 0);
-    const raw = 42 * (total / 3 + Math.min(...averages)) / 8;
+    const weakest = Math.min(...averages);
+    const raw = 42 * (total / 3 + weakest) / 8;
     const fq = count === 27 && raw === 42 ? 42 : Math.min(41.9, Math.round(raw * 10) / 10);
-    const position = total === 0 ? null : vertices.reduce((point, vertex, index) => {
-      const weight = averages[index] / total;
-      return { x: point.x + weight * vertex.x, y: point.y + weight * vertex.y };
-    }, { x: 0, y: 0 });
+    let position = null;
+    if (total > 0) {
+      // The smallest weight is 1/3 at the center and 0 on an edge.
+      // Stretch the displacement from the center, with no stretch on an edge.
+      const distanceFromEdge = 3 * weakest / total;
+      const stretch = 1 + 0.7 * distanceFromEdge;
+      position = vertices.reduce((point, vertex, index) => {
+        const weight = averages[index] / total;
+        return {
+          x: point.x + (vertex.x - center.x) * weight * stretch,
+          y: point.y + (vertex.y - center.y) * weight * stretch,
+        };
+      }, center);
+    }
 
     return { averages, count, fq, position, radius: maxRadius * Math.sqrt(fq / 42) };
   }
