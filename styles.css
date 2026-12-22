@@ -296,7 +296,7 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   color: var(--ink);
   font-weight: 650;
 }
-.flow-edge-example svg { display: block; width: min(100%, 132px); height: auto; margin: 16px auto 10px; }
+.flow-edge-example img { display: block; width: min(100%, 132px); height: auto; margin: 16px auto 10px; }
 .flow-edge-example p {
   max-width: 36ch;
   margin: 0 auto;
@@ -319,21 +319,13 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
     border-top: 1px solid var(--line);
   }
   .flow-edge-example figcaption { grid-column: 1 / -1; }
-  .flow-edge-example svg { width: 84px; margin: 12px auto; }
+  .flow-edge-example img { width: 84px; margin: 12px auto; }
   .flow-edge-example p { margin: 0; padding: 12px 12px 12px 0; }
 }
 .flow-illustrated { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; gap: clamp(24px, 4vw, 52px); }
 .detail-hero-inner.flow-illustrated { align-items: center; }
 .flow-illustration { width: 100%; max-width: 640px; margin-inline: auto; }
-.flow-illustration img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 350 / 184;
-  object-fit: cover;
-  object-position: center 40%;
-}
-.flow-navigator-image { display: block; width: 100%; height: auto; }
+.flow-illustration img { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) {
   .flow-illustrated { grid-template-columns: 1fr; }
   .flow-illustration { max-width: 480px; }
@@ -493,7 +485,8 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   color: #172635;
 }
 .fq-demo-result h3 { font-size: clamp(17px, 2vw, 23px); }
-.fq-demo-triangle { display: block; width: 100%; }
+.fq-demo-triangle { display: block; width: 100%; height: auto; }
+.fq-demo-triangle[hidden] { display: none; }
 .fq-demo-values {
   display: grid;
   grid-template-columns: 1fr 1fr;

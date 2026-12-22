@@ -313,6 +313,7 @@
   result.innerHTML = `
       <h3 id="fq-demo-result-title"></h3>
       <div class="fq-demo-plot">
+      <img class="fq-demo-triangle" src="/assets/flow-intelligence-web/fq-scan-startansicht.png" width="1024" height="692" alt="" hidden>
       <svg class="fq-demo-triangle" viewBox="176 234 672 454" aria-hidden="true">
         <defs>
           <mask id="fq-demo-artwork-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
@@ -365,6 +366,17 @@
   const resultTitle = result.querySelector('h3');
   const flowValues = [...result.querySelectorAll('dd')];
   const fqText = result.querySelector('.fq-demo-score strong');
+  const startingTriangle = result.querySelector('img.fq-demo-triangle');
+  const interactiveTriangle = result.querySelector('svg.fq-demo-triangle');
+  let isStartingView = true;
+
+  function updateTriangle() {
+    const showExport = isStartingView && startingTriangle.complete && startingTriangle.naturalWidth > 0;
+    startingTriangle.hidden = !showExport;
+    interactiveTriangle.toggleAttribute('hidden', showExport);
+  }
+
+  startingTriangle.addEventListener('load', updateTriangle);
   const dot = result.querySelector('.fq-demo-dot');
   const reference = result.querySelector('.fq-demo-reference');
   const labelMask = result.querySelector('.fq-demo-label-mask');
@@ -488,6 +500,8 @@
   function showResult(scan, isExample, ratedFields) {
     const { averages, count, defaults, fq, position, radius } = scan;
     const starting = defaults === 27;
+    isStartingView = starting;
+    updateTriangle();
     resultTitle.textContent = starting ? copy.startHeading : isExample ? copy.exampleHeading : copy.heading;
     flowValues.forEach((value, index) => {
       value.textContent = averages[index] === null ? '–' : `${number.format(averages[index])} / 4`;
