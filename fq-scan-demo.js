@@ -556,7 +556,7 @@
   example.addEventListener('click', () => {
     const sample = [
       3, 4, 3, 3, 4, 3, 3, 4, 3,
-      2, 1, 2, 2, 1, 2, 1, 2, 1,
+      2, 2, 1, 2, 2, 1, 1, 1, 2,
       4, 4, 3, 4, 4, 4, 4, 3, 4,
     ];
     inputs.flat().forEach((input, index) => input.loadRating(sample[index]));
