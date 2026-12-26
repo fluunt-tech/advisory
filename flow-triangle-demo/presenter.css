@@ -28,7 +28,7 @@
   .presenter-ranges label { font-size: .83rem; }
 }
 @media (max-width: 760px) and (min-height: 480px) {
-  .presenter-result { position: sticky; top: 0; z-index: 1; }
-  .presenter-result .fq-demo-triangle { width: min(100%, 34svh); }
-  .presenter-ranges input { scroll-margin-top: min(60svh, calc(23svh + 13rem)); }
+  .presenter-result { position: sticky; top: 0; z-index: 1; max-height: 65svh; overflow-y: auto; }
+  .presenter-result .fq-demo-triangle { width: min(100%, 30svh); }
+  .presenter-ranges input { scroll-margin-top: 65svh; }
 }

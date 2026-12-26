@@ -8,19 +8,16 @@ const patterns = {
   Value: {
     edge: 'Operational',
     extreme: 'Selbstbeschäftigung',
-    meaning: 'Die Zusammenarbeit läuft und das Tempo ist tragbar. Für Kunden entsteht kein erkennbarer Nutzen.',
     example: 'Das Team liefert regelmäßig neue Funktionen. Kunden nutzen sie kaum, weil sie an ihrem eigentlichen Problem vorbeigehen.',
   },
   Energy: {
     edge: 'Productive',
     extreme: 'Gnadenlose Fabrik',
-    meaning: 'Die Teams liefern Kundennutzen und erschöpfen sich dabei.',
     example: 'Das Team liefert ein gefragtes Produkt, hält Termine aber nur, weil es ausstehende Entscheidungen mit Überstunden auffängt.',
   },
   Work: {
     edge: 'Motivated',
     extreme: 'Motivierter Stillstand',
-    meaning: 'Der Kundennutzen ist klar und die Beteiligten haben Energie. Die Umsetzung stockt.',
     example: 'Zwei motivierte Teams verfolgen ein klares Kundenziel. Die Umsetzung hängt an einer offenen Entscheidung zur gemeinsamen Schnittstelle.',
   },
 };
@@ -34,6 +31,7 @@ const score = document.querySelector('[data-fq]');
 const patternTitle = document.querySelector('[data-pattern]');
 const patternStrength = document.querySelector('[data-strength]');
 const patternMeaning = document.querySelector('[data-meaning]');
+const patternDimensions = document.querySelector('[data-dimensions]');
 const patternExample = document.querySelector('[data-example]');
 controls.innerHTML = flows.map((flow) => `
   <fieldset class="presenter-flow" data-flow="${flow}">
@@ -65,32 +63,58 @@ function interpret({ averages, fq, position }) {
   const lowest = Math.min(...averages);
   const weakest = namesWith(lowest);
   const strongest = namesWith(highest);
+  const withScore = (flow) => `${flow} (${format.format(averages[flows.indexOf(flow)])})`;
+  const rankedFlows = [...flows].sort((a, b) => averages[flows.indexOf(b)] - averages[flows.indexOf(a)]);
+  const ranking = rankedFlows.map(withScore).join(' · ');
 
   if (lowest === 0 && weakest.length === 2) {
-    return [`Nur Flow of ${strongest[0]}`, `Der Punkt liegt in der Ecke. Flow of ${weakest[0]} und Flow of ${weakest[1]} fehlen.`];
+    return [`Nur Flow of ${strongest[0]}`, `Der Punkt liegt in der ${strongest[0]}-Ecke, weil ${withScore(strongest[0])} als einziger Flow beiträgt. ${list.format(weakest.map(withScore))} fehlen und begrenzen den FQ.`];
   }
   if (lowest === 0) {
     const [missing] = weakest;
-    const { edge, extreme, meaning, example } = patterns[missing];
-    return [`${edge}-Kante · ${extreme}`, `Flow of ${missing} fehlt. ${meaning}`, example];
+    const { edge, extreme, example } = patterns[missing];
+    const [first, second] = rankedFlows;
+    const direction = strongest.length === 2
+      ? `Der Punkt liegt mittig auf der Kante, weil ${list.format([first, second].map(withScore))} gleich stark sind.`
+      : `Auf der Kante liegt der Punkt näher an ${first}, weil ${withScore(first)} stärker ausgeprägt ist als ${withScore(second)}.`;
+    return [`${edge}-Kante · ${extreme}`, `${withScore(missing)} fehlt und begrenzt den FQ. ${direction}`, example];
   }
 
   const total = averages.reduce((sum, value) => sum + value, 0);
   const spread = (highest - lowest) / total;
-  if (spread <= 0.05) {
-    return ['Ausgewogen', 'Der Punkt liegt in der Mitte oder nahe daran, weil die drei Flows ähnlich ausgeprägt sind.'];
-  }
+  if (spread === 0) return ['Ausgewogen', `Alle drei Flows liegen bei ${format.format(highest)} von 4. Der Punkt liegt genau in der Mitte.`];
+
+  const direction = strongest.length === 1
+    ? `Der Punkt rückt Richtung ${strongest[0]}.`
+    : `Der Punkt rückt Richtung Kante zwischen ${list.format(strongest)}.`;
+  if (spread <= 0.05) return ['Ausgewogen', `${ranking}. ${direction} Er bleibt nahe am Mittelpunkt.`];
+
   if (weakest.length === 1) {
     const [weakestFlow] = weakest;
     const { edge, extreme, example } = patterns[weakestFlow];
     const label = spread <= 0.15 ? 'Leichte Tendenz' : 'Tendenz';
     return [
       `${label} zur ${edge}-Kante`,
-      `Flow of ${weakestFlow} ist schwächer. Bei null wäre der Extremfall „${extreme}“ erreicht.`,
+      `${ranking}. ${direction} ${weakestFlow} trägt am wenigsten bei. Bei null läge der Punkt auf der Kante („${extreme}“).`,
       example,
     ];
   }
-  return [`Schwerpunkt bei ${strongest[0]}`, `${list.format(weakest)} sind im Verhältnis dazu schwächer ausgeprägt.`];
+  return [`Schwerpunkt bei ${strongest[0]}`, `${ranking}. ${direction} ${list.format(weakest)} tragen gleich viel bei.`];
+}
+
+function describeDimensions(ratings) {
+  const differences = ratings.flatMap((values, index) => {
+    const levels = [...new Set(values)].sort((a, b) => b - a);
+    if (levels.length === 1) return [];
+    const breakdown = levels.map((value) => {
+      const names = dimensions.filter((_, dimension) => values[dimension] === value);
+      return `${list.format(names)} ${value}`;
+    });
+    return [`${flows[index]} (${breakdown.join(', ')})`];
+  });
+  if (differences.length === 0) return 'Je Flow stimmen Einzelperson, Team und Organisation überein.';
+  const remaining = differences.length < flows.length ? ' Die übrigen Flows sind je Dimension gleich bewertet.' : '';
+  return `Unterschiede nach Dimension bei ${list.format(differences)}.${remaining}`;
 }
 
 function describeStrength(fq) {
@@ -112,9 +136,11 @@ function render() {
   renderTriangle(result);
   const [title, meaning, example] = interpret(result);
   const strength = describeStrength(result.fq);
+  const dimensionText = describeDimensions(ratings);
   if (patternTitle.textContent !== title) patternTitle.textContent = title;
   if (patternStrength.textContent !== strength) patternStrength.textContent = strength;
   if (patternMeaning.textContent !== meaning) patternMeaning.textContent = meaning;
+  if (patternDimensions.textContent !== dimensionText) patternDimensions.textContent = dimensionText;
   const exampleText = example ? `Mögliches Szenario – ${example}` : '';
   if (patternExample.textContent !== exampleText) patternExample.textContent = exampleText;
   patternExample.hidden = !example;
