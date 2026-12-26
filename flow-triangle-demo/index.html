@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Enterprise Flow Triangle™ · Vorführansicht</title>
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-fluunt.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="./presenter.css">
+  <script type="module" src="./presenter.js"></script>
+</head>
+<body>
+  <main class="wrap presenter">
+    <h1>Enterprise Flow Triangle™</h1>
+    <div class="presenter-layout">
+      <section class="presenter-result" aria-label="Flow Pattern">
+        <div data-chart></div>
+        <div class="presenter-score">
+          <output data-fq aria-live="off"></output>
+          <span>42 = Deep Flow</span>
+        </div>
+      </section>
+      <form class="presenter-controls" aria-label="Flows einstellen">
+        <p>Stelle die neun Regler von 0 bis 4 ein. Jeder Flow entspricht dem Durchschnitt seiner drei Regler.</p>
+        <div data-controls></div>
+        <button class="presenter-reset" type="reset">Alle Regler auf 2 zurücksetzen</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>
