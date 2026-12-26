@@ -9,19 +9,19 @@ const patterns = {
     edge: 'Operational',
     extreme: 'Selbstbeschäftigung',
     meaning: 'Die Zusammenarbeit läuft und das Tempo ist tragbar. Für Kunden entsteht kein erkennbarer Nutzen.',
-    tendency: 'Die Umsetzung und die Energie tragen stärker als der erkennbare Kundennutzen.',
+    example: 'Das Team liefert regelmäßig neue Funktionen. Kunden nutzen sie kaum, weil sie an ihrem eigentlichen Problem vorbeigehen.',
   },
   Energy: {
     edge: 'Productive',
     extreme: 'Gnadenlose Fabrik',
     meaning: 'Die Teams liefern Kundennutzen und erschöpfen sich dabei.',
-    tendency: 'Die Umsetzung liefert Kundennutzen, kann die Beteiligten auf Dauer aber überlasten.',
+    example: 'Das Team liefert ein gefragtes Produkt, hält Termine aber nur, weil es ausstehende Entscheidungen mit Überstunden auffängt.',
   },
   Work: {
     edge: 'Motivated',
     extreme: 'Motivierter Stillstand',
     meaning: 'Der Kundennutzen ist klar und die Beteiligten haben Energie. Die Umsetzung stockt.',
-    tendency: 'Kundennutzen und Energie sind stärker ausgeprägt als das Zusammenspiel in der Umsetzung.',
+    example: 'Zwei motivierte Teams verfolgen ein klares Kundenziel. Die Umsetzung hängt an einer offenen Entscheidung zur gemeinsamen Schnittstelle.',
   },
 };
 const plot = document.querySelector('[data-chart]');
@@ -33,6 +33,7 @@ const controls = form.querySelector('[data-controls]');
 const score = document.querySelector('[data-fq]');
 const patternTitle = document.querySelector('[data-pattern]');
 const patternMeaning = document.querySelector('[data-meaning]');
+const patternExample = document.querySelector('[data-example]');
 controls.innerHTML = flows.map((flow) => `
   <fieldset class="presenter-flow" data-flow="${flow}">
     <legend>${flow} <output aria-live="off"></output></legend>
@@ -69,8 +70,8 @@ function interpret({ averages, fq, position }) {
   }
   if (lowest === 0) {
     const [missing] = weakest;
-    const { edge, extreme, meaning } = patterns[missing];
-    return [`${edge}-Kante · ${extreme}`, `Flow of ${missing} fehlt. ${meaning}`];
+    const { edge, extreme, meaning, example } = patterns[missing];
+    return [`${edge}-Kante · ${extreme}`, `Flow of ${missing} fehlt. ${meaning}`, example];
   }
 
   const total = averages.reduce((sum, value) => sum + value, 0);
@@ -79,9 +80,14 @@ function interpret({ averages, fq, position }) {
     return ['Ausgewogen', 'Die drei Flows sind ähnlich ausgeprägt. Wie stark sie insgesamt sind, zeigt die Größe des Punkts.'];
   }
   if (weakest.length === 1) {
-    const { edge, tendency } = patterns[weakest[0]];
+    const [weakestFlow] = weakest;
+    const { edge, extreme, example } = patterns[weakestFlow];
     const label = spread <= 0.15 ? 'Leichte Tendenz' : 'Tendenz';
-    return [`${label} Richtung ${edge}`, tendency];
+    return [
+      `${label} zur ${edge}-Kante`,
+      `Flow of ${weakestFlow} ist schwächer. Bei null wäre der Extremfall „${extreme}“ erreicht.`,
+      example,
+    ];
   }
   return [`Schwerpunkt bei ${strongest[0]}`, `${list.format(weakest)} sind im Verhältnis dazu schwächer ausgeprägt.`];
 }
@@ -95,9 +101,12 @@ function render() {
   });
   score.value = `FQ ${format.format(result.fq)} / 42`;
   renderTriangle(result);
-  const [title, meaning] = interpret(result);
+  const [title, meaning, example] = interpret(result);
   if (patternTitle.textContent !== title) patternTitle.textContent = title;
   if (patternMeaning.textContent !== meaning) patternMeaning.textContent = meaning;
+  const exampleText = example ? `Mögliches Szenario – ${example}` : '';
+  if (patternExample.textContent !== exampleText) patternExample.textContent = exampleText;
+  patternExample.hidden = !example;
 }
 
 form.addEventListener('input', render);
