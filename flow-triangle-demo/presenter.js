@@ -3,6 +3,27 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
 const flows = ['Value', 'Energy', 'Work'];
 const dimensions = ['Einzelperson', 'Team', 'Organisation'];
 const format = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 });
+const list = new Intl.ListFormat('de-DE');
+const patterns = {
+  Value: {
+    edge: 'Operational',
+    extreme: 'Selbstbeschäftigung',
+    meaning: 'Die Zusammenarbeit läuft und das Tempo ist tragbar. Für Kunden entsteht kein erkennbarer Nutzen.',
+    tendency: 'Die Umsetzung und die Energie tragen stärker als der erkennbare Kundennutzen.',
+  },
+  Energy: {
+    edge: 'Productive',
+    extreme: 'Gnadenlose Fabrik',
+    meaning: 'Die Teams liefern Kundennutzen und erschöpfen sich dabei.',
+    tendency: 'Die Umsetzung liefert Kundennutzen, kann die Beteiligten auf Dauer aber überlasten.',
+  },
+  Work: {
+    edge: 'Motivated',
+    extreme: 'Motivierter Stillstand',
+    meaning: 'Der Kundennutzen ist klar und die Beteiligten haben Energie. Die Umsetzung stockt.',
+    tendency: 'Kundennutzen und Energie sind stärker ausgeprägt als das Zusammenspiel in der Umsetzung.',
+  },
+};
 const plot = document.querySelector('[data-chart]');
 plot.innerHTML = triangleMarkup;
 const renderTriangle = createTriangleRenderer(plot.querySelector('svg'));
@@ -10,6 +31,8 @@ const renderTriangle = createTriangleRenderer(plot.querySelector('svg'));
 const form = document.querySelector('.presenter-controls');
 const controls = form.querySelector('[data-controls]');
 const score = document.querySelector('[data-fq]');
+const patternTitle = document.querySelector('[data-pattern]');
+const patternMeaning = document.querySelector('[data-meaning]');
 controls.innerHTML = flows.map((flow) => `
   <fieldset class="presenter-flow" data-flow="${flow}">
     <legend>${flow} <output aria-live="off"></output></legend>
@@ -31,6 +54,38 @@ const groups = [...controls.querySelectorAll('fieldset')].map((fieldset) => ({
 }));
 const ratingCount = flows.length * dimensions.length;
 
+function interpret({ averages, fq, position }) {
+  if (!position) return ['Kein Flow', 'Alle drei Flows liegen bei null. Deshalb erscheint kein Punkt.'];
+  if (fq === 42) return ['Deep Flow', 'Kundennutzen, tragbare Belastung und reibungsarme Umsetzung sind gleichzeitig voll ausgeprägt.'];
+
+  const namesWith = (value) => flows.filter((_, index) => averages[index] === value);
+  const highest = Math.max(...averages);
+  const lowest = Math.min(...averages);
+  const weakest = namesWith(lowest);
+  const strongest = namesWith(highest);
+
+  if (lowest === 0 && weakest.length === 2) {
+    return [`Nur Flow of ${strongest[0]}`, `Der Punkt liegt in der Ecke. Flow of ${weakest[0]} und Flow of ${weakest[1]} fehlen.`];
+  }
+  if (lowest === 0) {
+    const [missing] = weakest;
+    const { edge, extreme, meaning } = patterns[missing];
+    return [`${edge}-Kante · ${extreme}`, `Flow of ${missing} fehlt. ${meaning}`];
+  }
+
+  const total = averages.reduce((sum, value) => sum + value, 0);
+  const spread = (highest - lowest) / total;
+  if (spread <= 0.05) {
+    return ['Ausgewogen', 'Die drei Flows sind ähnlich ausgeprägt. Wie stark sie insgesamt sind, zeigt die Größe des Punkts.'];
+  }
+  if (weakest.length === 1) {
+    const { edge, tendency } = patterns[weakest[0]];
+    const label = spread <= 0.15 ? 'Leichte Tendenz' : 'Tendenz';
+    return [`${label} Richtung ${edge}`, tendency];
+  }
+  return [`Schwerpunkt bei ${strongest[0]}`, `${list.format(weakest)} sind im Verhältnis dazu schwächer ausgeprägt.`];
+}
+
 function render() {
   const ratings = groups.map(({ sliders }) => sliders.map((slider) => Number(slider.value)));
   const result = scoreScan(ratings, ratingCount);
@@ -40,6 +95,9 @@ function render() {
   });
   score.value = `FQ ${format.format(result.fq)} / 42`;
   renderTriangle(result);
+  const [title, meaning] = interpret(result);
+  if (patternTitle.textContent !== title) patternTitle.textContent = title;
+  if (patternMeaning.textContent !== meaning) patternMeaning.textContent = meaning;
 }
 
 form.addEventListener('input', render);
