@@ -167,7 +167,7 @@ function describeDimensions(ratings, averages) {
   if (differences.length === 0) {
     if (ranked[0].average === ranked[2].average) return '';
     const focus = ranked.filter(({ average }) => average === ranked[0].average).map(({ flow }) => flow);
-    return `Bei ${list.format(focus)} zeigt sich die Schwäche auf allen drei Ebenen. Prüfe, welche Rahmenbedingung sie gemeinsam beeinflussen könnte.`;
+    return `Bei ${list.format(focus)} zeigt sich die Schwäche in allen drei Dimensionen. Prüfe, welche Rahmenbedingung sie gemeinsam beeinflussen könnte.`;
   }
   return differences.map(({ flow, values }) => {
     const lowest = Math.min(...values);
