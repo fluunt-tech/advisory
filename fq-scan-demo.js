@@ -127,7 +127,8 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
   const number = new Intl.NumberFormat(isGerman ? 'de-DE' : 'en', { maximumFractionDigits: 1 });
   const list = new Intl.ListFormat(isGerman ? 'de-DE' : 'en');
   const result = section.querySelector('.fq-demo-result');
-  const survey = section.querySelector('.fq-demo-questions');
+  const firstGroup = section.querySelector('.fq-demo-questions');
+  const remainingGroups = section.querySelector('.fq-demo-more');
 
   const inputs = levers.map(([lever, german, english], index) => {
     const flowIndex = Math.floor(index / 3);
@@ -258,7 +259,7 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
         },
       };
     });
-    survey.append(fieldset);
+    (index === 0 ? firstGroup : remainingGroups).append(fieldset);
     return sliders;
   });
   const example = section.querySelector('.fq-demo-example');
