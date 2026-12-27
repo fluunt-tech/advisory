@@ -46,7 +46,7 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
     flowAverage: 'Durchschnitt je Flow',
     dimensionAverage: 'Durchschnitt je Dimension',
     unrated: '– = keine Bewertung',
-    investigate: 'Ansatzpunkt für die Lens des FQ Navigators',
+    investigate: 'Ansatzpunkt für die Linse des FQ Navigators',
     incomplete: (names) => `Für ${names} fehlen Bewertungen. Ein Gesamtbild ist noch nicht möglich.`,
     deepFlow: 'Flow of Value, Flow of Energy und Flow of Work sind durchgängig stark bewertet. In dieser Einschätzung entspricht das Deep Flow mit FQ 42.',
     balanced: 'Flow of Value, Flow of Energy und Flow of Work sind insgesamt ausgewogen.',
@@ -70,7 +70,7 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
     lowestCell: (flow, dimension, score) => `Der erste Ansatzpunkt ist ${flow} × ${dimension} mit ${score} von 4.`,
     field: (lever, score) => `Hier lohnt sich ein Blick auf ${lever} (${score} von 4).`,
     discuss: (statement) => `Besprecht anhand einer konkreten Situation, warum diese Aussage wenig Zustimmung bekommt. „${statement}“`,
-    noRatedFields: 'Sobald Felder bewertet sind, kann die Lens zeigen, wo sich ein genauerer Blick lohnt.',
+    noRatedFields: 'Sobald Felder bewertet sind, kann die Linse zeigen, wo sich ein genauerer Blick lohnt.',
     caution: 'Die Bewertungen zeigen, wo sich Unterschiede bemerkbar machen. Ob dort auch die Ursache liegt, lässt sich im Gespräch prüfen.',
     sample: 'Diese Einschätzung beruht auf den geladenen Beispielwerten.',
   } : {
