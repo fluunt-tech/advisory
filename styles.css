@@ -327,6 +327,8 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 }
 .flow-illustrated { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; gap: clamp(24px, 4vw, 52px); }
 .detail-hero-inner.flow-illustrated { align-items: center; }
+.flow-explainer .flow-illustrated + .flow-illustrated { margin-top: clamp(24px, 4vw, 48px); }
+.flow-explainer .flow-illustrated h3 + p { margin-top: 12px; }
 .flow-illustration { width: 100%; max-width: 640px; margin-inline: auto; }
 .flow-illustration img { display: block; width: 100%; height: auto; }
 figure.flow-illustration { margin-block: 0; }
