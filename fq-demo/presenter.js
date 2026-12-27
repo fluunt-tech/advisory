@@ -35,7 +35,7 @@ const patternMeaning = document.querySelector('[data-meaning]');
 const patternDimensions = document.querySelector('[data-dimensions]');
 const patternQuestion = document.querySelector('[data-question]');
 controls.innerHTML = flows.map((flow) => `
-  <fieldset class="presenter-flow" data-flow="${flow}">
+  <fieldset class="presenter-flow" data-flow="${flow.toLowerCase()}">
     <legend>${flow} <output aria-live="off"></output></legend>
     <div class="presenter-ranges">
       ${dimensions.map((dimension) => `

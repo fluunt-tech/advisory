@@ -409,9 +409,9 @@ figure.flow-illustration { margin-block: 0; }
   padding: 14px;
   border: 1px solid var(--line);
 }
-.fq-demo [data-flow="value"] { --fq-flow-color: #f3c928; }
-.fq-demo [data-flow="energy"] { --fq-flow-color: #fd17cc; }
-.fq-demo [data-flow="work"] { --fq-flow-color: #31b6fd; }
+:is(.fq-demo, .presenter) [data-flow="value"] { --fq-flow-color: #f3c928; }
+:is(.fq-demo, .presenter) [data-flow="energy"] { --fq-flow-color: #fd17cc; }
+:is(.fq-demo, .presenter) [data-flow="work"] { --fq-flow-color: #31b6fd; }
 .fq-demo fieldset:has(input[data-state="rated"]:focus) {
   background: color-mix(in srgb, var(--fq-flow-color) 8%, white);
 }
