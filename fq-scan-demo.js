@@ -1,3 +1,4 @@
+import { describeFlowPattern } from '/fq-pattern.js?v=1';
 import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.js?v=1';
 
 (() => {
@@ -48,18 +49,8 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
     unrated: '– = keine Bewertung',
     investigate: 'Ansatzpunkt im FQ Navigator',
     incomplete: (names) => `Für ${names} fehlen Bewertungen. Ein Gesamtbild ist noch nicht möglich.`,
-    deepFlow: 'Flow of Value, Flow of Energy und Flow of Work sind durchgängig stark bewertet. In dieser Einschätzung entspricht das Deep Flow mit FQ 42.',
-    balanced: 'Flow of Value, Flow of Energy und Flow of Work sind insgesamt ausgewogen.',
-    slightLean: (name, weaker, others) => `Tendiert leicht zu ${name}. Der ${weaker} liegt knapp unter ${others}.`,
-    lean: (name, weaker, others) => `Tendiert zu ${name}. Der ${weaker} ist schwächer bewertet als ${others}.`,
-    corner: (name) => `Nur der ${name} ist ausgeprägt. Die beiden anderen Flows liegen bei null.`,
-    edge: (name, missing) => `Das Ergebnis zeigt das Muster ${name}. Der ${missing} liegt bei null.`,
-    uneven: (strongest, weakest) => `Die höchsten Bewertungen entfallen auf ${strongest}, die niedrigsten auf ${weakest}. Das zeigt, welcher Flow im Verhältnis zu den anderen zurückbleibt.`,
-    edgeMeaning: [
-      'Zusammenarbeit und Energie sind vorhanden, aber der Kundennutzen bleibt in dieser Einschätzung aus.',
-      'Die Umsetzung liefert Nutzen, aber für die Beteiligten fehlt die Energie, um sie zu tragen.',
-      'Kundennutzen und Energie sind vorhanden, aber die Beiträge greifen in der Umsetzung nicht ineinander.',
-    ],
+    question: 'Prüffrage zur gemeinsamen Reflexion',
+    startingAssessment: 'Die Regler stehen noch auf den Startwerten. So könnte eine Einordnung bei diesem Muster aussehen.',
     score: (score) => `Der Demo-FQ liegt bei ${score} von 42.`,
     missingDimension: 'Keine Bewertung',
     dimensionScore: (score, count) => `${score} von 4 (${count} von 9 Feldern bewertet)`,
@@ -84,18 +75,8 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
     unrated: '– = no rating',
     investigate: 'Where to look in the FQ Navigator',
     incomplete: (names) => `Ratings are missing for ${names}, so there is no overall assessment yet.`,
-    deepFlow: 'Flow of Value, Flow of Energy and Flow of Work are all rated highly. In this assessment, that represents Deep Flow at FQ 42.',
-    balanced: 'Flow of Value, Flow of Energy and Flow of Work are broadly balanced.',
-    slightLean: (name, weaker, others) => `Leans slightly toward ${name}. The ${weaker} is rated slightly lower than ${others}.`,
-    lean: (name, weaker, others) => `Leans toward ${name}. The ${weaker} is rated lower than ${others}.`,
-    corner: (name) => `Only the ${name} is present. The other two flows score zero.`,
-    edge: (name, missing) => `The result shows the ${name} pattern, with the ${missing} at zero.`,
-    uneven: (strongest, weakest) => `The highest ratings are for ${strongest}, and the lowest are for ${weakest}. This shows which flow is falling behind relative to the others.`,
-    edgeMeaning: [
-      'Collaboration and energy are present, but this assessment shows no customer value.',
-      'Delivery creates customer value, but people lack the energy to sustain it.',
-      'Customer value and energy are present, but contributions do not come together in delivery.',
-    ],
+    question: 'Question to explore together',
+    startingAssessment: 'The sliders are still at their starting values. This illustrates how to discuss a pattern like this.',
     score: (score) => `The demo FQ is ${score} out of 42.`,
     missingDimension: 'No ratings',
     dimensionScore: (score, count) => `${score} out of 4 (${count} of 9 fields rated)`,
@@ -143,7 +124,6 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
 
   const flowLabels = ['Value', 'Energy', 'Work'];
   const flows = flowLabels.map((label) => `Flow of ${label}`);
-  const edgesOppositeFlow = ['Operational', 'Productive', 'Motivated'];
   const number = new Intl.NumberFormat(isGerman ? 'de-DE' : 'en', { maximumFractionDigits: 1 });
   const list = new Intl.ListFormat(isGerman ? 'de-DE' : 'en');
   const result = section.querySelector('.fq-demo-result');
@@ -299,7 +279,10 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
       <button type="button" class="text-link fq-demo-explain" aria-haspopup="dialog">${assessment.title}</button>
       <dialog class="fq-demo-explanation" aria-labelledby="fq-demo-explanation-title" aria-describedby="fq-demo-explanation-text">
         <h3 id="fq-demo-explanation-title">${assessment.title}</h3>
+        <h4 class="fq-demo-pattern-title" hidden></h4>
         <p id="fq-demo-explanation-text"></p>
+        <h4 class="fq-demo-question-label" hidden>${assessment.question}</h4>
+        <p class="fq-demo-question" hidden></p>
         <table class="fq-demo-matrix" aria-describedby="fq-demo-matrix-note">
           <caption>${assessment.matrix}</caption>
           <thead>
@@ -345,7 +328,10 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
   const note = result.querySelector('.fq-demo-result-note');
 
   const dialog = result.querySelector('dialog');
-  const explanation = dialog.querySelector('p');
+  const patternTitle = dialog.querySelector('.fq-demo-pattern-title');
+  const explanation = dialog.querySelector('#fq-demo-explanation-text');
+  const questionLabel = dialog.querySelector('.fq-demo-question-label');
+  const patternQuestion = dialog.querySelector('.fq-demo-question');
   result.querySelector('.fq-demo-explain').addEventListener('click', () => dialog.showModal());
 
   const matrixBody = dialog.querySelector('.fq-demo-matrix tbody');
@@ -353,40 +339,6 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
   const dimensionSummary = dialog.querySelector('.fq-demo-dimensions');
   const nextStep = dialog.querySelector('.fq-demo-next-step');
   const assessmentNote = dialog.querySelector('.fq-demo-assessment-note');
-
-  function describePattern({ averages, fq, position }) {
-    const namesWith = (value) => flows.filter((_, index) => averages[index] === value);
-    if (fq === null) return assessment.incomplete(list.format(namesWith(null)));
-    if (!position) return `${copy.noPosition} ${assessment.score(number.format(fq))}`;
-    if (fq === 42) return assessment.deepFlow;
-
-    const zeroFlows = namesWith(0);
-    const highest = Math.max(...averages);
-    const lowest = Math.min(...averages);
-    let pattern;
-    if (zeroFlows.length === 2) {
-      pattern = assessment.corner(namesWith(highest)[0]);
-    } else if (zeroFlows.length === 1) {
-      const opposite = averages.indexOf(0);
-      pattern = `${assessment.edge(edgesOppositeFlow[opposite], zeroFlows[0])} ${assessment.edgeMeaning[opposite]}`;
-    } else {
-      // The triangle uses relative flow weights. Use their spread to describe the lean.
-      const total = averages.reduce((sum, value) => sum + value, 0);
-      const spread = (highest - lowest) / total;
-      const weakest = namesWith(lowest);
-      if (spread <= 0.05) {
-        pattern = assessment.balanced;
-      } else if (weakest.length === 1) {
-        const opposite = averages.indexOf(lowest);
-        const others = flows.filter((_, index) => index !== opposite);
-        const describeLean = spread <= 0.15 ? assessment.slightLean : assessment.lean;
-        pattern = describeLean(edgesOppositeFlow[opposite], weakest[0], list.format(others));
-      } else {
-        pattern = assessment.uneven(list.format(namesWith(highest)), list.format(weakest));
-      }
-    }
-    return `${pattern} ${assessment.score(number.format(fq))}`;
-  }
 
   function mean(fields) {
     return fields.length ? fields.reduce((sum, field) => sum + field.value, 0) / fields.length : null;
@@ -398,7 +350,14 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
       const scores = flows.map((_, flow) => mean(fields.filter((field) => field.flow === flow)));
       return { name, fields, scores };
     });
-    explanation.textContent = describePattern(scan);
+    const [title, meaning, question] = scan.fq === null
+      ? ['', assessment.incomplete(list.format(flows.filter((_, index) => scan.averages[index] === null))), '']
+      : describeFlowPattern(scan, isGerman);
+    patternTitle.hidden = !title;
+    patternTitle.textContent = title && `${title} · ${assessment.score(number.format(scan.fq))}`;
+    explanation.textContent = scan.defaults === 27 ? `${assessment.startingAssessment} ${meaning}` : meaning;
+    questionLabel.hidden = patternQuestion.hidden = !question;
+    patternQuestion.textContent = question;
     const display = (score) => score === null ? '–' : number.format(score);
     matrixBody.innerHTML = flowLabels.map((label, index) => `
       <tr>
