@@ -129,6 +129,22 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
   const result = section.querySelector('.fq-demo-result');
   const firstGroup = section.querySelector('.fq-demo-questions');
   const remainingGroups = section.querySelector('.fq-demo-more');
+  const hint = section.querySelector('.fq-demo-touch-hint');
+  const summary = remainingGroups.querySelector('summary');
+  const moreLabel = summary.textContent;
+  const desktop = window.matchMedia('(min-width: 1000px)');
+
+  function updateSurveyLayout() {
+    if (desktop.matches) {
+      remainingGroups.before(hint, firstGroup);
+      summary.textContent = moreLabel;
+    } else {
+      summary.after(hint, firstGroup);
+      summary.textContent = summary.dataset.all;
+    }
+  }
+  updateSurveyLayout();
+  desktop.addEventListener('change', updateSurveyLayout);
 
   const inputs = levers.map(([lever, german, english], index) => {
     const flowIndex = Math.floor(index / 3);
