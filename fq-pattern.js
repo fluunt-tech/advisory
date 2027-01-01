@@ -143,7 +143,7 @@ const german = {
   patterns: germanPatterns,
   corners: germanCorners,
   zero: ['Kein Flow', 'Aus den Bewertungen ergibt sich noch kein tragender Teil des Vorhabens. Ein einzelner Prozessschritt wäre als Erklärung zu eng.', 'Bei welcher konkreten Arbeit sind Kundenziel, Zuständigkeit oder verfügbare Kapazität zuletzt gleichzeitig unklar geworden?'],
-  deep: ['Deep Flow', 'Aus Sicht der Bewertungen greifen Kundennutzen, Umsetzung und tragbare Belastung ineinander. Das Vorhaben kann liefern, ohne erkennbar auf Kosten der Beteiligten oder des Produkts zu gehen.', 'Welche Entscheidungen und Arbeitsweisen haben das zuletzt ermöglicht, und würden sie auch bei wachsender Nachfrage tragen?'],
+  deep: ['Deep-Flow-Zone', 'Alle drei Flows erreichen im Mittel mindestens 3 von 4. Prüft an konkreten Situationen, ob sich Kundennutzen, Umsetzung und Energie gegenseitig stärken.', 'Wo zeigt sich dieses Zusammenspiel bereits und wo gerät es unter Druck?'],
   balanced: [
     ['Ausgewogen', 'Die Schwäche verteilt sich über alle drei Flows. Das spricht dafür, einen konkreten Arbeitsabschnitt als Ganzes zu betrachten, etwa vom Kundenbedarf bis zur Nutzung.', 'Wo bleiben Kundennutzen, Zusammenarbeit und Belastung an demselben Vorhaben hinter den Erwartungen zurück?'],
     ['Ausgewogen', 'Die drei Flows halten sich auf mittlerem Niveau die Waage. Das Vorhaben hat eine gemeinsame Basis. Ob sie trägt, zeigt sich, wenn mehrere Anforderungen gleichzeitig auf die Teams treffen.', 'Wann hat eine neue Anforderung zuletzt Entscheidungen, Lieferfähigkeit und Belastung gleichzeitig verändert?'],
@@ -163,7 +163,7 @@ const english = {
   patterns: englishPatterns,
   corners: englishCorners,
   zero: ['No flow', 'The ratings suggest that all three flows need attention. Consider how customer goals, ownership and available capacity interact in one piece of work.', 'Where did people last struggle to identify the customer outcome, who was responsible, or which capacity was available?'],
-  deep: ['Deep Flow', 'The ratings suggest that customer value, delivery and a sustainable workload reinforce one another. The initiative appears able to deliver without exhausting people or compromising the product.', 'Which decisions and ways of working made this possible, and would they hold up if demand rose?'],
+  deep: ['Deep Flow Zone', 'All three flows average at least 3 out of 4. Look for examples of customer value, delivery and energy reinforcing one another.', 'Where do you see this happening, and where does it come under pressure?'],
   balanced: [
     ['Balanced', 'All three flows are weak. Looking at a complete piece of work, from customer need to actual use, may reveal how those difficulties are connected.', 'Where did customer impact, collaboration and workload all fall short on the same initiative?'],
     ['Balanced', 'The three flows are moderately strong. There is a foundation to build on. How well it holds becomes clearer when competing demands reach the teams at the same time.', 'When did a new request last affect decisions, the ability to deliver, and workload at the same time?'],
@@ -179,10 +179,10 @@ const english = {
   cornerTitle: (flow, only) => only ? `Only Flow of ${flow}` : `Concentrated toward ${flow}`,
 };
 
-export function describeFlowPattern({ averages, fq, position }, isGerman) {
+export function describeFlowPattern({ averages, fq, position, inZone }, isGerman) {
   const copy = isGerman ? german : english;
   if (!position) return copy.zero;
-  if (fq === 42) return copy.deep;
+  if (inZone) return copy.deep;
 
   const namesWith = (value) => flows.filter((_, index) => averages[index] === value);
   const highest = Math.max(...averages);

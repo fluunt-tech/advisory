@@ -1,5 +1,5 @@
-import { describeFlowPattern } from '/fq-pattern.js?v=1';
-import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.js?v=1';
+import { describeFlowPattern } from '/fq-pattern.js?v=2';
+import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.js?v=4';
 
 (() => {
   const section = document.querySelector('#fq-scan-demo');
@@ -262,6 +262,12 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
         }
         setRatingFromPointer(event.clientX);
       });
+      gestureTarget.addEventListener('pointerup', (event) => {
+        if (gesture?.id !== event.pointerId || gesture.sliding) return;
+        const { left, width } = gestureTarget.getBoundingClientRect();
+        const thumb = left + 8 + (width - 16) * Number(slider.value) / Number(slider.max);
+        if (Math.abs(event.clientX - thumb) <= 16) updateRating('rated');
+      });
       gestureTarget.addEventListener('lostpointercapture', () => { gesture = null; });
 
       updateRating('default', false);
@@ -284,11 +290,10 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
   result.innerHTML = `
       <h3 id="fq-demo-result-title"></h3>
       <div class="fq-demo-plot">
-      <img class="fq-demo-triangle" src="/assets/flow-intelligence-web/fq-scan-startansicht.png" width="1024" height="692" alt="" hidden>
       ${triangleMarkup}
       <div class="fq-demo-values">
         <dl>${flowLabels.map((label) => `<div><dt>${label}</dt><dd></dd></div>`).join('')}</dl>
-        <div class="fq-demo-score"><strong></strong><span>42 = Deep Flow</span></div>
+        <div class="fq-demo-score"><strong></strong><span></span></div>
       </div>
       </div>
       <p class="fq-demo-coverage"></p>
@@ -329,17 +334,8 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
   const resultTitle = result.querySelector('h3');
   const flowValues = [...result.querySelectorAll('dd')];
   const fqText = result.querySelector('.fq-demo-score strong');
-  const startingTriangle = result.querySelector('img.fq-demo-triangle');
+  const zoneLabel = result.querySelector('.fq-demo-score span');
   const interactiveTriangle = result.querySelector('svg.fq-demo-triangle');
-  let isStartingView = true;
-
-  function updateTriangle() {
-    const showExport = isStartingView && startingTriangle.complete && startingTriangle.naturalWidth > 0;
-    startingTriangle.hidden = !showExport;
-    interactiveTriangle.toggleAttribute('hidden', showExport);
-  }
-
-  startingTriangle.addEventListener('load', updateTriangle);
   const renderTriangle = createTriangleRenderer(interactiveTriangle);
   const coverage = result.querySelector('.fq-demo-coverage');
   const note = result.querySelector('.fq-demo-result-note');
@@ -437,8 +433,13 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
   function showResult(scan, isExample, ratedFields) {
     const { averages, count, defaults, fq, position } = scan;
     const starting = defaults === 27;
-    isStartingView = starting;
-    updateTriangle();
+    zoneLabel.classList.toggle('deep-flow', scan.inZone);
+    patternTitle.classList.toggle('deep-flow', scan.inZone);
+    zoneLabel.textContent = !scan.complete
+      ? (isGerman ? 'Zone noch offen' : 'Zone pending')
+      : scan.inZone
+        ? (isGerman ? 'Deep-Flow-Zone' : 'Deep Flow Zone')
+        : (isGerman ? 'Außerhalb der Zone' : 'Outside the zone');
     resultTitle.textContent = starting ? copy.startHeading : isExample ? copy.exampleHeading : copy.heading;
     flowValues.forEach((value, index) => {
       value.textContent = averages[index] === null ? '–' : `${number.format(averages[index])} / 4`;
@@ -469,7 +470,7 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
         ratedFields.push({ flow, dimension, lever, value, statement: (isGerman ? german : english)[dimension] });
       });
     });
-    showResult({ ...scoreScan(groups), defaults }, isExample, ratedFields);
+    showResult({ ...scoreScan(groups, 27, defaults), defaults }, isExample, ratedFields);
   }
 
   example.addEventListener('click', () => {

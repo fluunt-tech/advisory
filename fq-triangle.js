@@ -10,12 +10,16 @@ const center = {
 };
 const maxRadius = 32;
 
-export function scoreScan(ratings, completeCount = 27) {
+export function scoreScan(ratings, completeCount = 27, defaults = 0) {
   const averages = ratings.map((group) => group.length
     ? group.reduce((sum, score) => sum + score, 0) / group.length
     : null);
   const count = ratings.reduce((sum, group) => sum + group.length, 0);
-  if (averages.includes(null)) return { averages, count, fq: null, position: null };
+  // Only confirmed ratings qualify. Displayed averages and the FQ are rounded.
+  const complete = count === completeCount && defaults === 0 && !averages.includes(null);
+  const inZone = complete && averages.every(value => value >= 3);
+  const status = { averages, count, complete, inZone };
+  if (averages.includes(null)) return { ...status, fq: null, position: null };
 
   const total = averages.reduce((sum, average) => sum + average, 0);
   const weakest = Math.min(...averages);
@@ -36,7 +40,7 @@ export function scoreScan(ratings, completeCount = 27) {
     }, center);
   }
 
-  return { averages, count, fq, position, radius: maxRadius * Math.sqrt(fq / 42) };
+  return { ...status, fq, position, radius: maxRadius * Math.sqrt(fq / 42) };
 }
 
 export const triangleMarkup = `
@@ -45,24 +49,23 @@ export const triangleMarkup = `
     <mask id="fq-demo-artwork-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
       <rect width="1024" height="1024" fill="white"/>
       <rect x="474" y="488" width="76" height="77" fill="black"/>
-      <rect class="fq-demo-label-mask" x="433" y="568" width="155" height="30" fill="black"/>
+      <rect x="433" y="568" width="155" height="30" fill="black"/>
     </mask>
   </defs>
   <image class="fq-demo-artwork" href="/assets/flow-triangle-transparent.png" width="1024" height="1024" mask="url(#fq-demo-artwork-mask)"/>
-  <circle class="fq-demo-reference" cx="${center.x}" cy="${center.y}" r="${maxRadius}" fill="none" stroke="#000" stroke-width="2.5" stroke-dasharray="1 4" stroke-linecap="round"/>
-  <circle class="fq-demo-dot" r="0" fill="#000" visibility="hidden"/>
+  <circle class="fq-demo-reference" cx="${center.x}" cy="${center.y}" r="${maxRadius}" fill="none" stroke="#647881" stroke-width="2.5" stroke-dasharray="1 4" stroke-linecap="round"/>
+  <circle class="fq-demo-dot" r="0" fill="#24282C" visibility="hidden"/>
 </svg>
 `;
 
 export function createTriangleRenderer(triangle) {
   const dot = triangle.querySelector('.fq-demo-dot');
   const reference = triangle.querySelector('.fq-demo-reference');
-  const labelMask = triangle.querySelector('.fq-demo-label-mask');
 
-  return ({ fq, position, radius }) => {
+  return ({ fq, inZone, position, radius }) => {
     dot.setAttribute('visibility', position ? 'visible' : 'hidden');
     reference.setAttribute('visibility', fq === 42 ? 'hidden' : 'visible');
-    labelMask.setAttribute('visibility', fq === 42 ? 'hidden' : 'visible');
+    dot.setAttribute('fill', inZone ? '#135665' : '#24282C');
     if (position) {
       dot.setAttribute('cx', position.x);
       dot.setAttribute('cy', position.y);

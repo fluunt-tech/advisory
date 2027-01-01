@@ -1,5 +1,5 @@
-import { describeFlowPattern } from '/fq-pattern.js?v=1';
-import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.js?v=1';
+import { describeFlowPattern } from '/fq-pattern.js?v=2';
+import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.js?v=4';
 
 const flows = ['Value', 'Energy', 'Work'];
 const dimensions = ['Einzelperson', 'Team', 'Organisation'];
@@ -93,6 +93,11 @@ function render() {
   });
   score.value = `FQ ${format.format(result.fq)} / 42`;
   renderTriangle(result);
+  const zoneLabel = document.querySelector('.presenter-score span');
+  zoneLabel.classList.toggle('deep-flow', result.inZone);
+  patternTitle.classList.toggle('deep-flow', result.inZone);
+  zoneLabel.textContent = result.inZone
+    ? 'Deep-Flow-Zone erreicht' : 'Außerhalb der Zone';
   const [title, meaning, question] = describeFlowPattern(result, true);
   const strength = describeStrength(result.fq);
   const dimensionText = describeDimensions(ratings, result.averages);

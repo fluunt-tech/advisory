@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://advisory.fluunt.de/</loc>
   </url>
@@ -8,6 +8,11 @@
   </url>
   <url>
     <loc>https://advisory.fluunt.de/en/flow-intelligence/</loc>
+    <image:image><image:loc>https://advisory.fluunt.de/assets/flow-intelligence-web/enterprise-flow-triangle.png?v=fq3</image:loc></image:image>
+    <image:image><image:loc>https://advisory.fluunt.de/assets/flow-intelligence-web/fq-navigator.png?v=fq2</image:loc></image:image>
+    <image:image><image:loc>https://advisory.fluunt.de/assets/flow-intelligence-web/motivierter-stillstand.png?v=fq2</image:loc></image:image>
+    <image:image><image:loc>https://advisory.fluunt.de/assets/flow-intelligence-web/gnadenlose-fabrik.png?v=fq2</image:loc></image:image>
+    <image:image><image:loc>https://advisory.fluunt.de/assets/flow-intelligence-web/selbstbeschaeftigung.png?v=fq2</image:loc></image:image>
   </url>
   <url>
     <loc>https://advisory.fluunt.de/en/</loc>
@@ -17,5 +22,10 @@
   </url>
   <url>
     <loc>https://advisory.fluunt.de/flow-intelligence/</loc>
+    <image:image><image:loc>https://advisory.fluunt.de/assets/flow-intelligence-web/enterprise-flow-triangle.png?v=fq3</image:loc></image:image>
+    <image:image><image:loc>https://advisory.fluunt.de/assets/flow-intelligence-web/fq-navigator.png?v=fq2</image:loc></image:image>
+    <image:image><image:loc>https://advisory.fluunt.de/assets/flow-intelligence-web/motivierter-stillstand.png?v=fq2</image:loc></image:image>
+    <image:image><image:loc>https://advisory.fluunt.de/assets/flow-intelligence-web/gnadenlose-fabrik.png?v=fq2</image:loc></image:image>
+    <image:image><image:loc>https://advisory.fluunt.de/assets/flow-intelligence-web/selbstbeschaeftigung.png?v=fq2</image:loc></image:image>
   </url>
 </urlset>
