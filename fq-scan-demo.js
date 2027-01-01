@@ -429,8 +429,6 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
   function showResult(scan, isExample, ratedFields) {
     const { averages, count, defaults, fq, position } = scan;
     const starting = defaults === 27;
-    zoneLabel.classList.toggle('deep-flow', scan.inZone);
-    patternTitle.classList.toggle('deep-flow', scan.inZone);
     zoneLabel.textContent = !scan.complete
       ? (isGerman ? 'Zone noch offen' : 'Zone pending')
       : scan.inZone

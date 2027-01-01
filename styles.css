@@ -587,8 +587,3 @@ figure.flow-illustration { margin-block: 0; }
 @media (max-width: 760px) {
   .fq-demo fieldset { grid-template-columns: 1fr; }
 }
-
-body .deep-flow,
-.presenter-score span.deep-flow {
-  color: #135665;
-}
