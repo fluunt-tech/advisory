@@ -11,7 +11,6 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
     choices: ['0 – Trifft gar nicht zu', '1 – Trifft eher nicht zu', '2 – Trifft teilweise zu', '3 – Trifft überwiegend zu', '4 – Trifft vollständig zu'],
     choose: 'Noch nicht bewertet',
     unknown: 'Kann ich nicht beurteilen',
-    example: 'Beispiel laden',
     heading: 'Dein Flow Pattern',
     startHeading: 'Startansicht',
     exampleHeading: 'Beispiel für ein Flow Pattern',
@@ -26,7 +25,6 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
     choices: ['0 – Does not apply at all', '1 – Mostly does not apply', '2 – Partly applies', '3 – Mostly applies', '4 – Fully applies'],
     choose: 'Not rated yet',
     unknown: 'Unable to assess',
-    example: 'Load sample answers',
     heading: 'Your Flow Pattern',
     startHeading: 'Starting view',
     exampleHeading: 'Sample Flow Pattern',
@@ -284,8 +282,6 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
     (index === 0 ? firstGroup : remainingGroups).append(fieldset);
     return sliders;
   });
-  const example = section.querySelector('.fq-demo-example');
-  example.textContent = copy.example;
 
   result.innerHTML = `
       <h3 id="fq-demo-result-title"></h3>
@@ -473,14 +469,21 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
     showResult({ ...scoreScan(groups, 27, defaults), defaults }, isExample, ratedFields);
   }
 
-  example.addEventListener('click', () => {
-    const sample = [
-      3, 4, 3, 3, 4, 3, 3, 4, 3,
-      2, 2, 1, 2, 2, 1, 1, 1, 2,
-      4, 4, 3, 4, 4, 4, 4, 3, 4,
-    ];
-    inputs.flat().forEach((input, index) => input.loadRating(sample[index]));
-    renderRatings(true);
+  // Keep Value and Work fixed so the samples isolate the effect of Energy.
+  const energySamples = {
+    outside: [2, 2, 1, 2, 2, 1, 1, 1, 2],
+    deep: [3, 4, 3, 4, 3, 3, 3, 4, 4],
+  };
+  section.querySelectorAll('.fq-demo-example').forEach(button => {
+    button.addEventListener('click', () => {
+      const sample = [
+        3, 4, 3, 3, 4, 3, 3, 4, 3,
+        ...energySamples[button.dataset.sample],
+        4, 4, 3, 4, 4, 4, 4, 3, 4,
+      ];
+      inputs.flat().forEach((input, index) => input.loadRating(sample[index]));
+      renderRatings(true);
+    });
   });
   renderRatings();
   section.hidden = false;

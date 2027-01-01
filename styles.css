@@ -400,7 +400,8 @@ figure.flow-illustration { margin-block: 0; }
   background: #fff;
   scroll-margin-top: calc(var(--header-height) + 1rem);
 }
-.fq-demo-example { margin-top: 12px; padding: 0; border: 0; background: none; color: var(--ink); }
+.fq-demo-examples { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 12px; }
+.fq-demo-example { padding: 0; border: 0; background: none; color: var(--ink); }
 .fq-demo-survey, .fq-demo-method { margin-top: 18px; }
 .fq-demo summary { cursor: pointer; font-weight: 600; }
 .fq-demo fieldset {
