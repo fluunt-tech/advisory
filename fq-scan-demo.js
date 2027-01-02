@@ -101,8 +101,8 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
       ['Neue Rückmeldungen zum Produkt fließen in meine laufende Arbeit ein.', 'Wir passen unseren Plan an, wenn wir Neues über den Kundenbedarf lernen.', 'Neue Erkenntnisse zum Kundennutzen können ändern, wofür im Vorhaben Kapazität bereitgestellt wird.'],
       ['I use new product feedback in my work.', 'We adapt our plan as we learn more about customer needs.', 'New evidence about customer value can change how capacity is allocated.']],
     ['Foster Ownership',
-      ['Mein Entscheidungsspielraum entspricht der Verantwortung, die ich trage.', 'Verantwortung ist in unserem Team fair verteilt.', 'Entscheidungen, die mehrere Teams betreffen, werden rechtzeitig von den zuständigen Rollen getroffen.'],
-      ['My decision authority matches my responsibilities.', 'Responsibility is distributed fairly in our team.', 'The people accountable for cross-team decisions make them on time.']],
+      ['Mein Entscheidungsspielraum entspricht der Verantwortung, die ich trage.', 'Unser Team kann die fachliche und technische Komplexität seiner Aufgaben dauerhaft bewältigen.', 'Entscheidungen, die mehrere Teams betreffen, werden rechtzeitig von den zuständigen Rollen getroffen.'],
+      ['My decision authority matches my responsibilities.', 'Our team can manage the business and technical complexity of its work over time.', 'The people accountable for cross-team decisions make them on time.']],
     ['Enable Co-Creation',
       ['Ich hole die Sicht der Betroffenen ein, solange sich mein Vorschlag noch ändern lässt.', 'Wir sprechen Spannungen an, die unsere Zusammenarbeit beeinträchtigen.', 'Betroffene Teams können gemeinsame Entscheidungen mitgestalten, solange diese noch offen sind.'],
       ['I seek input from people affected while my proposal can still change.', 'We talk about tensions that disrupt our collaboration.', 'Affected teams can influence shared decisions while they are still open.']],
@@ -416,6 +416,11 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
       parts.push(assessment.lowestCell(flows[flow], copy.dimensions[dimension], number.format(lowestCellScore)));
       parts.push(assessment.field(lever, number.format(value)));
       parts.push(assessment.discuss(focus.statement));
+      if (lever === 'Foster Ownership' && dimension === 1 && value <= 1) {
+        parts.push(isGerman
+          ? 'Welche Komplexität gehört zur Aufgabe selbst? Was könnten wir durch klarere Zuständigkeiten oder einfachere Schnittstellen reduzieren?'
+          : 'What makes the task itself complex? What could we simplify by clarifying responsibilities or improving interfaces?');
+      }
     }
     nextStep.textContent = parts.join(' ');
     assessmentNote.textContent = [
