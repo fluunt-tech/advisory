@@ -356,6 +356,10 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 .detail-hero .flow-illustration img { clip-path: inset(0 0 2px); }
 figure.flow-illustration { margin-block: 0; }
 .flow-illustration figcaption { margin-top: 8px; color: var(--muted); font-size: .9rem; line-height: 1.4; }
+@media (width > 760px) {
+  .flow-navigator-layout { grid-template-rows: auto 1fr; row-gap: 14px; }
+  .flow-navigator-layout > .flow-illustration { grid-area: 1 / 2 / 3 / 3; }
+}
 @media (max-width: 760px) {
   .flow-illustrated { grid-template-columns: 1fr; }
   .flow-illustration { max-width: 480px; }
