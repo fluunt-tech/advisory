@@ -80,7 +80,7 @@
             <li><strong>Flow of Energy:</strong> Wie stark sind die Beteiligten belastet und was gibt ihnen Rückhalt?</li>
           </ul>
           <p>Die <strong>Position</strong> des Punkts zeigt das Verhältnis der drei Flows. Im Zentrum sind sie ausgewogen. Die <strong>Größe</strong> steht für den Flow Quotient (FQ), der zeigt, wie stark die drei Flows insgesamt ausgeprägt sind.</p>
-          <p>Der Punkt wechselt von Anthrazit zu Petrol, sobald ein vollständiger Scan die <strong>Deep-Flow-Zone</strong> erreicht. Dafür müssen Value, Energy und Work jeweils im Mittel mindestens 3 von 4 erreichen. Der niedrigste mögliche FQ in der Zone ist 31,5. Auch ein höherer FQ kann außerhalb liegen, wenn ein Flow unter 3 bleibt.</p>
+          <p>Die <strong>Deep-Flow-Zone</strong> zeigt an, dass alle drei Flows stark ausgeprägt sind.</p>
           <p><strong>FQ 42</strong> ist der Idealwert im Zentrum des Dreiecks. Die Zahl verweist auf <em>Per Anhalter durch die Galaxis</em>. <a href="#fq-scan-demo">Im Demo-FQ-Scan</a> lässt sich ausprobieren, wie die Bewertungen Position und Größe verändern.</p>
           <p>Die Bilder zeigen Extremfälle mit dem Punkt direkt auf der Kante. Dann fehlt der Flow an der gegenüberliegenden Ecke. Ein Punkt nahe an der Kante zeigt eine Tendenz.</p>
           <div class="flow-edge-examples">
@@ -182,6 +182,11 @@
               <p>Für die Einordnung müssen alle 27 Felder bewertet sein. Vorbelegte Werte lassen sich durch Antippen des Reglers oder mit der Eingabetaste bestätigen. Sie zählen bereits zum vorläufigen FQ. Als unbekannt markierte Felder bleiben unberücksichtigt. Die Schwelle von 3 gilt für die ungerundeten Mittelwerte. Sie ist eine Modellannahme und bisher nicht empirisch validiert.</p>
               <p>Pro Flow bilden wir den Mittelwert der bewerteten Felder auf der Skala von 0 bis 4. Diese Mittelwerte bestimmen, in welche Richtung der Punkt wandert. Kleine Unterschiede nahe der Mitte werden grafisch verstärkt. Zur Kante hin wird die Bewegung gedämpft. Liegt ein Flow bei null, fällt der Punkt auf die gegenüberliegende Kante.</p>
               <p>Der Demo-FQ gewichtet den Durchschnitt der drei Flows und den schwächsten Flow gleich und skaliert das Ergebnis auf 0 bis 42. Die Punktfläche wächst mit dem FQ. Nur wenn alle 27 Felder mit 4 bewertet sind, ergibt sich FQ 42. Diese Berechnung dient der Orientierung in der Demo.</p>
+            </details>
+            <details class="fq-demo-method">
+              <summary>Wann erreicht ein Team die Deep-Flow-Zone?</summary>
+              <p>Der Punkt wechselt von Anthrazit zu Petrol, sobald alle 27 Aussagen bewertet sind und Value, Energy und Work jeweils im Mittel mindestens 3 von 4 erreichen.</p>
+              <p>Der niedrigste mögliche FQ in der Deep-Flow-Zone ist 31,5. Auch ein höherer FQ kann außerhalb der Zone liegen, wenn einer der drei Flows unter 3 bleibt.</p>
             </details>
           </section>
         </div>
