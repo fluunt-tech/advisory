@@ -297,7 +297,7 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   row-gap: 24px;
   margin: 26px 0 30px;
 }
-.flow-triangle-columns h3 { font-size: 23px; margin: 0 0 12px; font-weight: 600; }
+.flow-triangle-columns h3, .flow-action h3 { font-size: 23px; margin: 0 0 12px; font-weight: 600; }
 .flow-triangle-columns p { margin: 0; }
 .flow-triangle-columns p + p { margin-top: 12px; }
 .flow-triangle-columns ul { margin: 0; padding: 0; list-style: none; }
