@@ -467,18 +467,18 @@ import { createTriangleRenderer, scoreScan, triangleMarkup } from '/fq-triangle.
     showResult({ ...scoreScan(groups, 27, defaults), defaults }, isExample, ratedFields);
   }
 
-  // Keep Value and Work fixed so the samples isolate the effect of Energy.
-  const energySamples = {
-    outside: [2, 2, 1, 2, 2, 1, 1, 1, 2],
-    deep: [3, 4, 3, 4, 3, 3, 3, 4, 4],
+  const samples = {
+    outside: [
+      3, 4, 3, 3, 4, 3, 3, 4, 3,
+      2, 2, 1, 2, 2, 1, 1, 1, 2,
+      4, 4, 3, 4, 4, 4, 4, 3, 4,
+    ],
+    // Value 4, Energy 3, Work 3 show Deep Flow away from the center.
+    deep: Array(27).fill(3).fill(4, 0, 9),
   };
   section.querySelectorAll('.fq-demo-example').forEach(button => {
     button.addEventListener('click', () => {
-      const sample = [
-        3, 4, 3, 3, 4, 3, 3, 4, 3,
-        ...energySamples[button.dataset.sample],
-        4, 4, 3, 4, 4, 4, 4, 3, 4,
-      ];
+      const sample = samples[button.dataset.sample];
       inputs.flat().forEach((input, index) => input.loadRating(sample[index]));
       renderRatings(true);
     });
