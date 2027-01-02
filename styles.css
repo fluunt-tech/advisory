@@ -293,7 +293,7 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
 .flow-triangle-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 50px;
+  row-gap: 24px;
   margin: 26px 0 30px;
 }
 .flow-triangle-columns h3 { font-size: 23px; margin: 0 0 12px; font-weight: 600; }
@@ -348,7 +348,8 @@ p { font-size: 17px; line-height: 1.55; color: var(--muted); }
   .flow-edge-example img { width: 84px; margin: 12px auto; }
   .flow-edge-example p { margin: 0; padding: 12px 12px 12px 0; }
 }
-.flow-illustrated { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; gap: clamp(24px, 4vw, 52px); }
+.flow-illustrated { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; row-gap: clamp(24px, 4vw, 52px); }
+.flow-illustrated, .flow-triangle-columns, .flow-action { column-gap: clamp(24px, 4vw, 50px); }
 .detail-hero-inner.flow-illustrated { align-items: center; }
 .flow-illustration { width: 100%; max-width: 640px; margin-inline: auto; }
 .flow-illustration img { display: block; width: 100%; height: auto; }
